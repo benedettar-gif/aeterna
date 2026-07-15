@@ -1,22 +1,184 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  persona?: 'origin' | 'companion' | 'historian' | 'default';
+}
+const {
+  title = 'Aeterna — Trace your journey. Preserve your legacy.',
+  description = 'Aeterna is a premium life-mapping and digital inheritance platform for families, expecting parents, and pet owners.',
+  persona = 'default',
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Wix Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="en" data-persona={persona}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+  :root {
+    /* Brand palette */
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --gold-dark: #9b7a3f;
+    --deep: #0d1117;
+    --deep-2: #161b22;
+    --ink: #1a1a2e;
+    --parchment: #f5efe6;
+    --parchment-dark: #e8ddd0;
+    --ivory: #faf8f4;
+    --muted: #6b7280;
+    --border: rgba(201,169,110,0.2);
+
+    /* Persona: Origin (expecting parents) */
+    --origin-bg: #f8f9fc;
+    --origin-accent: #6b8dd6;
+    --origin-text: #1e2d40;
+    --origin-soft: #e8eef8;
+
+    /* Persona: Companion (pet owners) */
+    --companion-bg: #f5f0e8;
+    --companion-accent: #8b6914;
+    --companion-text: #3d2b1a;
+    --companion-soft: #ede0cc;
+
+    /* Persona: Historian (grandparents) */
+    --historian-bg: #1a1208;
+    --historian-accent: #c9a96e;
+    --historian-text: #f5efe6;
+    --historian-soft: #2d2010;
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-elegant: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-gold: 0 4px 32px rgba(201,169,110,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background: var(--deep);
+    color: var(--parchment);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  /* Nav */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgba(13,17,23,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--parchment);
+    opacity: 0.8;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: var(--font-sans);
+    text-decoration: none;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--deep);
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,169,110,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-outline:hover { background: rgba(201,169,110,0.08); transform: translateY(-1px); }
+
+  /* Section helpers */
+  .section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+  .section-full { padding: 6rem 2.5rem; }
+
+  /* Gold divider */
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+    border-radius: 2px;
+  }
+
+  /* Scroll fade-in */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
 </style>

@@ -1,0 +1,321 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Pricing — Aeterna" description="Premium subscription tiers and physical heirlooms for your family's digital legacy.">
+  <nav class="nav">
+    <a href="/" class="nav-logo">Aeterna</a>
+    <ul class="nav-links">
+      <li><a href="/map">Heritage Map</a></li>
+      <li><a href="/vault">The Vault</a></li>
+      <li><a href="/pricing" style="color:var(--gold)">Pricing</a></li>
+    </ul>
+    <a href="/onboard" class="nav-cta">Begin your story →</a>
+  </nav>
+
+  <main class="pricing-page">
+    <!-- Hero -->
+    <section class="pricing-hero">
+      <div class="text-center fade-in">
+        <p class="label">A legacy worth investing in</p>
+        <h1 class="heading" style="font-size:clamp(2.5rem,5vw,4rem)">
+          Transparent pricing.<br/><em>Lifelong value.</em>
+        </h1>
+        <div class="divider"></div>
+        <p class="body-text">Aeterna uses a hybrid model — low monthly subscriptions that compound into an 18-year legacy, culminating in premium physical heirlooms your family will cherish forever.</p>
+      </div>
+    </section>
+
+    <!-- Toggle -->
+    <div class="billing-toggle fade-in">
+      <button class="toggle-btn toggle-active" id="toggle-monthly" onclick="window.__aeternaToggle('monthly')">Monthly</button>
+      <button class="toggle-btn" id="toggle-yearly" onclick="window.__aeternaToggle('yearly')">Yearly <span class="toggle-save">Save 20%</span></button>
+    </div>
+
+    <!-- SaaS Tiers -->
+    <section class="section">
+      <div class="tiers-grid">
+
+        <!-- Origin Tier -->
+        <div class="tier-card fade-in">
+          <div class="tier-persona">🌱 The Origin</div>
+          <h2 class="tier-name">Origin Tier</h2>
+          <p class="tier-audience">For expecting parents</p>
+          <div class="tier-price-wrap">
+            <div class="tier-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="9.99" data-yearly="7.99">9.99</span>
+              <span class="price-period">/month</span>
+            </div>
+            <small class="price-note" data-monthly="9-month pregnancy cycle" data-yearly="Billed $71.91/year">9-month pregnancy cycle</small>
+          </div>
+          <ul class="tier-features">
+            <li>✓ Full pregnancy timeline (9 months)</li>
+            <li>✓ Unlimited photo & video uploads</li>
+            <li>✓ Ultrasound document storage</li>
+            <li>✓ Weekly AI interview prompts</li>
+            <li>✓ Heritage map — pregnancy node</li>
+            <li>✓ 18-year Digital Trust Fund vault</li>
+            <li>✓ Mobile-first Origin UI</li>
+            <li class="tier-feature-dim">✗ Multi-generational map access</li>
+            <li class="tier-feature-dim">✗ Physical heirloom access</li>
+          </ul>
+          <a href="/onboard?persona=origin" class="btn btn-outline tier-btn">Start Origin story →</a>
+        </div>
+
+        <!-- Guardian Tier (featured) -->
+        <div class="tier-card tier-card-featured fade-in">
+          <div class="tier-featured-badge">Most popular · Best value</div>
+          <div class="tier-persona">⭐ The Guardian</div>
+          <h2 class="tier-name">Guardian Tier</h2>
+          <p class="tier-audience">For families building a lasting legacy</p>
+          <div class="tier-price-wrap">
+            <div class="tier-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="4.99" data-yearly="3.99">4.99</span>
+              <span class="price-period">/month</span>
+            </div>
+            <small class="price-note" data-monthly="or $49/year — save 18%" data-yearly="Billed $47.88/year">or $49/year — save 18%</small>
+          </div>
+          <div class="tier-ltv">
+            <span>$880+ lifetime value</span>
+            <span>over the 18-year journey</span>
+          </div>
+          <ul class="tier-features">
+            <li>✓ Everything in Origin</li>
+            <li>✓ 18-year encrypted cloud preservation</li>
+            <li>✓ Multi-generational heritage map</li>
+            <li>✓ All three persona UI modes</li>
+            <li>✓ Pet lineage tree & companion maps</li>
+            <li>✓ Ancestral migration mapping</li>
+            <li>✓ Audio & oral history recording</li>
+            <li>✓ AI prompt engine (weekly dispatches)</li>
+            <li>✓ Heirloom Atlas compilation access</li>
+            <li>✓ Priority customer support</li>
+          </ul>
+          <a href="/onboard" class="btn btn-gold tier-btn">Begin the legacy →</a>
+        </div>
+
+        <!-- Historian Tier -->
+        <div class="tier-card fade-in">
+          <div class="tier-persona">📜 The Historian</div>
+          <h2 class="tier-name">Historian Tier</h2>
+          <p class="tier-audience">For grandparents & eldest kin</p>
+          <div class="tier-price-wrap">
+            <div class="tier-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="4.99" data-yearly="3.99">4.99</span>
+              <span class="price-period">/month</span>
+            </div>
+            <small class="price-note" data-monthly="or $49/year" data-yearly="Billed $47.88/year">or $49/year</small>
+          </div>
+          <ul class="tier-features">
+            <li>✓ Heritage-styled vintage UI</li>
+            <li>✓ Oral history recording (unlimited)</li>
+            <li>✓ Ancestral migration map (unlimited nodes)</li>
+            <li>✓ High-contrast, large-text mode</li>
+            <li>✓ Weekly ancestral memory prompts</li>
+            <li>✓ Cultural migration visualisation</li>
+            <li>✓ Shared family access (up to 10 members)</li>
+            <li class="tier-feature-dim">✗ 18-year vault (add-on available)</li>
+            <li class="tier-feature-dim">✗ Physical heirlooms (available à la carte)</li>
+          </ul>
+          <a href="/onboard?persona=historian" class="btn btn-outline tier-btn">Begin Historian story →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Physical heirlooms -->
+    <section class="section-full heirlooms-section">
+      <div class="section">
+        <div class="text-center fade-in">
+          <p class="label">Phase 2 — Physical Heirlooms</p>
+          <h2 class="heading">When digital meets<br/><em>the tangible.</em></h2>
+          <div class="divider"></div>
+          <p class="body-text">Every digital interaction creates a moment worth holding. When you're ready, Aeterna compiles and crafts premium physical heirlooms from your family's digital story.</p>
+        </div>
+
+        <div class="heirlooms-grid">
+
+          <div class="heirloom-card fade-in">
+            <div class="heirloom-icon">📖</div>
+            <div class="heirloom-badge">The Atlas</div>
+            <h3>The Aeterna Atlas</h3>
+            <p class="heirloom-sub">AI-compiled, museum-quality coffee table book</p>
+            <p>Our AI compiles your family's entire interactive map, transcribed oral histories, interview responses, and photographs into a linen-bound, premium hardcover book. Printed on archival-quality paper. Designed to last 100 years.</p>
+            <div class="heirloom-price">$150 – $300</div>
+            <div class="heirloom-includes">
+              <span>Family map · Transcriptions · Photos · Illustrations</span>
+            </div>
+          </div>
+
+          <div class="heirloom-card fade-in">
+            <div class="heirloom-icon">🗝️</div>
+            <div class="heirloom-badge">The Key</div>
+            <h3>Heirloom Vault Key</h3>
+            <p class="heirloom-sub">NFC-embedded engraved metallic coin</p>
+            <p>A physically weighted, beautifully engraved metallic coin or wooden key embedded with an NFC chip. On the 18th birthday, tapping this to a phone unlocks the entire Digital Trust Fund vault. Nothing else in the world feels like this.</p>
+            <div class="heirloom-price">$45 – $75</div>
+            <div class="heirloom-includes">
+              <span>Engraved · NFC chip · Gift-boxed · Certificate of authenticity</span>
+            </div>
+          </div>
+
+          <div class="heirloom-card fade-in">
+            <div class="heirloom-icon">🧬</div>
+            <div class="heirloom-badge">The Biokit</div>
+            <h3>Preservation Biokit</h3>
+            <p class="heirloom-sub">Luxury physical keepsake display</p>
+            <p>A curated display of specialized glass vials to store physical elements — baby's first haircut, pet fur, hospital wristbands — each paired with a QR code linking to that exact node on the Heritage Map. Physical and digital, unified.</p>
+            <div class="heirloom-price">$80 – $120</div>
+            <div class="heirloom-includes">
+              <span>Glass vials · QR links · Display case · Archival materials</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section">
+      <div class="text-center fade-in">
+        <p class="label">Questions</p>
+        <h2 class="heading">Frequently asked.</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item fade-in">
+          <h3>What happens to my data after 18 years?</h3>
+          <p>Your data remains yours forever. The 18-year lock is a milestone, not a deadline. After the vault opens, your family map continues to grow and all content remains accessible indefinitely.</p>
+        </div>
+        <div class="faq-item fade-in">
+          <h3>What if I cancel my subscription?</h3>
+          <p>Your data is never deleted upon cancellation. You'll retain read-only access to all stored memories. Reactivating your subscription restores full editing and vault functionality.</p>
+        </div>
+        <div class="faq-item fade-in">
+          <h3>How is the vault secured?</h3>
+          <p>The Digital Trust Fund uses cryptographic smart locks — the same technology that secures financial institutions. Decryption keys are sharded and require the designated unlock date to reconstruct.</p>
+        </div>
+        <div class="faq-item fade-in">
+          <h3>Can multiple family members contribute?</h3>
+          <p>Yes. Guardian Tier includes a family sharing system where you can invite relatives — grandparents, aunts, uncles — to add their own memories to the shared Heritage Map.</p>
+        </div>
+        <div class="faq-item fade-in">
+          <h3>When can I order the physical heirlooms?</h3>
+          <p>Physical heirlooms are available as a one-time purchase at any point in your journey. The Aeterna Atlas compiles whatever memories you've stored at the time of ordering.</p>
+        </div>
+        <div class="faq-item fade-in">
+          <h3>What happens if Aeterna ceases to operate?</h3>
+          <p>Your data is always exportable in full. We maintain a cryptographically-signed export package of all your content that you can download and store independently at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="bottom-cta fade-in">
+      <h2 class="heading">They won't remember the journey<br/>that brought them here.</h2>
+      <p class="body-text" style="margin-top:1.5rem">Track it now. Lock it away. Hand them their history when they turn 18.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem">
+        <a href="/onboard" class="btn btn-gold">Begin your story →</a>
+        <a href="/map" class="btn btn-outline">See the heritage map</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  (window as any).__aeternaToggle = (mode: 'monthly' | 'yearly') => {
+    const monthly = document.getElementById('toggle-monthly')!;
+    const yearly = document.getElementById('toggle-yearly')!;
+    monthly.classList.toggle('toggle-active', mode === 'monthly');
+    yearly.classList.toggle('toggle-active', mode === 'yearly');
+
+    document.querySelectorAll('.price-amount').forEach(el => {
+      const htmlEl = el as HTMLElement;
+      htmlEl.textContent = htmlEl.dataset[mode] ?? '';
+    });
+    document.querySelectorAll('.price-note').forEach(el => {
+      const htmlEl = el as HTMLElement;
+      htmlEl.textContent = htmlEl.dataset[mode] ?? '';
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+<style>
+  .pricing-page { padding-top: 5rem; }
+
+  .pricing-hero { padding: 5rem 2.5rem 2rem; text-align: center; max-width: 800px; margin: 0 auto; }
+
+  /* Toggle */
+  .billing-toggle { display: flex; justify-content: center; gap: 0; margin: 0 auto 3rem; width: fit-content; background: var(--deep-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; padding: .25rem; }
+  .toggle-btn { background: transparent; border: none; padding: .6rem 1.5rem; font-size: .875rem; font-weight: 500; cursor: pointer; border-radius: 999px; color: rgba(245,239,230,.4); font-family: var(--font-sans); transition: all .2s; display: flex; align-items: center; gap: .5rem; }
+  .toggle-active { background: var(--gold); color: var(--deep); }
+  .toggle-save { font-size: .65rem; background: rgba(13,17,23,.2); padding: .15rem .4rem; border-radius: 999px; }
+  .toggle-active .toggle-save { background: rgba(13,17,23,.15); }
+
+  /* Tiers */
+  .tiers-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .tier-card { background: var(--deep-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem 2rem; position: relative; display: flex; flex-direction: column; gap: 1rem; }
+  .tier-card-featured { border-color: var(--gold); background: linear-gradient(160deg, rgba(201,169,110,.06) 0%, var(--deep-2) 60%); }
+  .tier-featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--deep); font-size: .65rem; font-weight: 700; padding: .3rem 1rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+  .tier-persona { font-size: .8rem; color: var(--gold); }
+  .tier-name { font-family: var(--font-serif); font-size: 1.6rem; color: var(--ivory); }
+  .tier-audience { font-size: .8rem; color: rgba(245,239,230,.4); }
+  .tier-price-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+  .tier-price { display: flex; align-items: flex-end; gap: .1rem; }
+  .price-currency { font-size: 1.2rem; color: var(--gold); margin-bottom: .4rem; }
+  .price-amount { font-family: var(--font-serif); font-size: 3rem; color: var(--ivory); line-height: 1; }
+  .price-period { font-size: .875rem; color: rgba(245,239,230,.35); margin-bottom: .35rem; }
+  .price-note { font-size: .72rem; color: rgba(245,239,230,.3); display: block; margin-top: .25rem; }
+  .tier-ltv { background: rgba(201,169,110,.08); border: 1px solid rgba(201,169,110,.2); border-radius: var(--radius); padding: .75rem 1rem; display: flex; flex-direction: column; gap: .1rem; }
+  .tier-ltv span:first-child { font-size: .95rem; font-weight: 600; color: var(--gold); }
+  .tier-ltv span:last-child { font-size: .72rem; color: rgba(245,239,230,.35); }
+  .tier-features { list-style: none; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  .tier-features li { font-size: .85rem; color: rgba(245,239,230,.7); }
+  .tier-feature-dim { color: rgba(245,239,230,.25) !important; }
+  .tier-btn { width: 100%; justify-content: center; margin-top: auto; }
+
+  /* Heirlooms */
+  .heirlooms-section { background: rgba(201,169,110,.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .heirlooms-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
+  .heirloom-card { background: var(--deep-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem 2rem; display: flex; flex-direction: column; gap: .75rem; transition: all .3s; }
+  .heirloom-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .heirloom-icon { font-size: 2.5rem; }
+  .heirloom-badge { font-size: .65rem; text-transform: uppercase; letter-spacing: .15em; color: var(--gold); }
+  .heirloom-card h3 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--ivory); }
+  .heirloom-sub { font-size: .8rem; color: rgba(245,239,230,.35); }
+  .heirloom-card p { font-size: .875rem; color: rgba(245,239,230,.55); line-height: 1.65; flex: 1; }
+  .heirloom-price { font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold); }
+  .heirloom-includes { font-size: .72rem; color: rgba(245,239,230,.3); border-top: 1px solid var(--border); padding-top: .75rem; }
+
+  /* FAQ */
+  .faq-section { padding-bottom: 3rem; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .faq-item { background: var(--deep-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+  .faq-item h3 { font-family: var(--font-serif); font-size: 1rem; color: var(--ivory); margin-bottom: .75rem; }
+  .faq-item p { font-size: .875rem; color: rgba(245,239,230,.55); line-height: 1.65; }
+
+  /* Bottom CTA */
+  .bottom-cta { text-align: center; padding: 6rem 2.5rem; border-top: 1px solid var(--border); background: radial-gradient(ellipse at center, rgba(201,169,110,.05), transparent 60%); }
+
+  /* Text helpers */
+  .label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .heading { font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3rem); line-height: 1.2; color: var(--ivory); }
+  .heading em { color: var(--gold); font-style: italic; }
+  .body-text { font-size: 1.05rem; color: rgba(245,239,230,.65); line-height: 1.75; max-width: 600px; margin: 0 auto; }
+  .divider { width: 48px; height: 2px; background: var(--gold); margin: 1.5rem auto; border-radius: 2px; }
+  .text-center { text-align: center; }
+
+  @media (max-width: 900px) {
+    .tiers-grid, .heirlooms-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+</style>

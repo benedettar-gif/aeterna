@@ -1,0 +1,309 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="The Digital Trust Fund — Aeterna" description="Time-lock your memories for 18 years. Your child sees a glowing padlock — and a live countdown to the day they open it.">
+  <nav class="nav">
+    <a href="/" class="nav-logo">Aeterna</a>
+    <ul class="nav-links">
+      <li><a href="/map">Heritage Map</a></li>
+      <li><a href="/vault" style="color:var(--gold)">The Vault</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+    </ul>
+    <a href="/onboard" class="nav-cta">Create a vault →</a>
+  </nav>
+
+  <main class="vault-page">
+    <!-- Hero -->
+    <section class="vault-hero">
+      <div class="vault-hero-bg">
+        <div class="vault-hero-orb"></div>
+      </div>
+      <div class="vault-hero-content fade-in">
+        <div class="vault-badge">✦ The Cryptographic Milestone Lock</div>
+        <h1 class="vault-hero-headline">
+          The Digital<br/><em>Trust Fund.</em>
+        </h1>
+        <p class="vault-hero-sub">
+          A time-locked data vault secured by smart countdown technology. Lock specific memories, voice recordings, and geographic nodes until your child's 18th birthday — then watch them discover their history.
+        </p>
+      </div>
+
+      <!-- Central vault display -->
+      <div class="vault-central fade-in">
+        <div class="vault-pulse-rings">
+          <div class="vpr vpr-1"></div>
+          <div class="vpr vpr-2"></div>
+          <div class="vpr vpr-3"></div>
+        </div>
+        <div class="vault-lock-wrap">
+          <div class="vault-lock-glow"></div>
+          <div class="vault-lock" id="vault-lock-icon">🔒</div>
+        </div>
+        <div class="vault-sealed-label">SEALED</div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section">
+      <p class="label" style="text-align:center">Time remaining until the vault opens</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="cd-unit"><span class="cd-n" id="cd-years">--</span><span class="cd-l">Years</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-n" id="cd-days">--</span><span class="cd-l">Days</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-n" id="cd-hours">--</span><span class="cd-l">Hours</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-n" id="cd-mins">--</span><span class="cd-l">Minutes</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-n" id="cd-secs">--</span><span class="cd-l">Seconds</span></div>
+      </div>
+      <p class="countdown-sub">Vault opens: <strong id="vault-open-date">January 1, 2042</strong></p>
+    </section>
+
+    <!-- What's inside -->
+    <section class="section vault-contents">
+      <div class="text-center fade-in">
+        <p class="label">What can you lock?</p>
+        <h2 class="heading">Every format.<br/><em>One vault.</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contents-grid">
+        <div class="content-type fade-in">
+          <div class="ct-icon">🎙️</div>
+          <h3>Voice Messages</h3>
+          <p>Record yourself speaking directly to your future child. Your voice, your words, your moment — preserved with perfect fidelity for 18 years.</p>
+        </div>
+        <div class="content-type fade-in">
+          <div class="ct-icon">📸</div>
+          <h3>Photos & Videos</h3>
+          <p>Every scan, every milestone photo, every video. Stored in archival-quality format and sealed until they're old enough to appreciate it.</p>
+        </div>
+        <div class="content-type fade-in">
+          <div class="ct-icon">📝</div>
+          <h3>Letters & Journal Entries</h3>
+          <p>Write to them now. Tell them what the world was like. Tell them what you hoped for. Sealed and delivered in 18 years.</p>
+        </div>
+        <div class="content-type fade-in">
+          <div class="ct-icon">🌍</div>
+          <h3>Geographic Nodes</h3>
+          <p>Lock entire locations on the Heritage Map. When they tap the locked node on their 18th birthday, the full story of that place unfolds.</p>
+        </div>
+        <div class="content-type fade-in">
+          <div class="ct-icon">🎵</div>
+          <h3>Songs & Playlists</h3>
+          <p>The songs that defined this moment in your life. The lullabies. The song that was playing when you found out. All sealed in the vault.</p>
+        </div>
+        <div class="content-type fade-in">
+          <div class="ct-icon">🧬</div>
+          <h3>Biokit QR Codes</h3>
+          <p>Link physical keepsakes — the hospital band, the first haircut — to their exact vault node. Physical and digital memory, unified forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The experience -->
+    <section class="unlock-section">
+      <div class="unlock-inner fade-in">
+        <div class="unlock-text">
+          <p class="label">The unlock experience</p>
+          <h2 class="heading" style="text-align:left">The moment they<br/><em>open it at 18.</em></h2>
+          <p class="body-text" style="text-align:left;margin:1.5rem 0 0">
+            On their 18th birthday, every locked node on the family map illuminates. The glowing padlock pulses gold. They tap their Heirloom Vault Key — the engraved NFC coin you gave them years ago — and everything opens at once.
+          </p>
+          <p class="body-text" style="text-align:left;margin:1rem 0 0;opacity:.7">
+            Your voice. Your face. The world as it was. Their origin story — in full.
+          </p>
+        </div>
+        <div class="unlock-visual">
+          <div class="unlock-phone">
+            <div class="unlock-screen">
+              <div class="unlock-screen-label">Aeterna · Your Family Map</div>
+              <div class="unlock-nodes-preview">
+                <div class="unl-node unl-unlocking">
+                  <div class="unl-pulse"></div>
+                  <span>🔓</span>
+                  <small>London, 2024</small>
+                </div>
+                <div class="unl-node" style="animation-delay:.3s">
+                  <div class="unl-pulse" style="animation-delay:.3s"></div>
+                  <span>🔓</span>
+                  <small>Paris, 2023</small>
+                </div>
+                <div class="unl-node" style="animation-delay:.6s">
+                  <div class="unl-pulse" style="animation-delay:.6s"></div>
+                  <span>🔓</span>
+                  <small>Madrid, 2022</small>
+                </div>
+              </div>
+              <div class="unl-nfc-prompt">
+                <div class="unl-nfc-ring"></div>
+                <span>🗝️ Tap your Heirloom Key</span>
+              </div>
+              <div class="unl-birthday">
+                <span>🎂</span>
+                <strong>Happy 18th Birthday</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="vault-cta-section">
+      <div class="vault-cta-inner fade-in">
+        <h2 class="heading" style="text-align:center">Start building<br/><em>the vault today.</em></h2>
+        <p class="body-text">The Guardian Tier gives you 18 years of encrypted, secure, and future-proof cloud preservation for $4.99/month. One of the highest-LTV decisions you'll ever make for your child.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem">
+          <a href="/onboard" class="btn btn-gold">Create my vault →</a>
+          <a href="/pricing" class="btn btn-outline">View pricing</a>
+        </div>
+        <div class="vault-ltv-note">
+          <span>18 years · $880+ lifetime value · Cancel anytime</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  // Countdown to Jan 1, 2042
+  const TARGET = new Date('2042-01-01T00:00:00').getTime();
+
+  function tick() {
+    const now = Date.now();
+    const diff = TARGET - now;
+    if (diff <= 0) {
+      document.getElementById('vault-lock-icon')!.textContent = '🔓';
+      return;
+    }
+    const totalSecs = Math.floor(diff / 1000);
+    const years = Math.floor(totalSecs / (365.25 * 86400));
+    const days = Math.floor((totalSecs % (365.25 * 86400)) / 86400);
+    const hours = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+
+    const set = (id: string, val: number) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val).padStart(2, '0');
+    };
+    set('cd-years', years);
+    set('cd-days', days);
+    set('cd-hours', hours);
+    set('cd-mins', mins);
+    set('cd-secs', secs);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // Scroll animations
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+<style>
+  .vault-page { padding-top: 4.5rem; }
+
+  /* Hero */
+  .vault-hero {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 6rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .vault-hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .vault-hero-orb {
+    position: absolute; width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,.1), transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: orb-breathe 6s ease-in-out infinite;
+  }
+  @keyframes orb-breathe { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity:.8; } 50% { transform: translate(-50%,-50%) scale(1.1); opacity:1; } }
+  .vault-hero-content { position: relative; z-index: 1; }
+  .vault-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: .35rem 1rem; border-radius: 999px; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .vault-hero-headline { font-family: var(--font-serif); font-size: clamp(2.5rem,4.5vw,4rem); line-height: 1.15; color: var(--ivory); margin-bottom: 1.5rem; }
+  .vault-hero-headline em { color: var(--gold); font-style: italic; }
+  .vault-hero-sub { font-size: 1.05rem; color: rgba(245,239,230,.65); line-height: 1.7; max-width: 480px; }
+
+  /* Central vault */
+  .vault-central { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .vault-pulse-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .vpr { position: absolute; border-radius: 50%; border: 1px solid rgba(201,169,110,.2); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: vpr-expand 3s ease-out infinite; }
+  .vpr-1 { width: 160px; height: 160px; animation-delay: 0s; }
+  .vpr-2 { width: 240px; height: 240px; animation-delay: .6s; }
+  .vpr-3 { width: 320px; height: 320px; animation-delay: 1.2s; }
+  @keyframes vpr-expand { 0% { opacity:.6; } 100% { opacity:0; transform: translate(-50%,-50%) scale(1.3); } }
+  .vault-lock-wrap { position: relative; }
+  .vault-lock-glow { position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,.2), transparent 70%); animation: glow-breathe 3s ease-in-out infinite; }
+  @keyframes glow-breathe { 0%,100% { opacity:.6; } 50% { opacity:1; } }
+  .vault-lock { font-size: 8rem; position: relative; z-index: 1; filter: drop-shadow(0 0 32px rgba(201,169,110,.5)); animation: float-lock 4s ease-in-out infinite; }
+  @keyframes float-lock { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  .vault-sealed-label { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(201,169,110,.5); border: 1px solid rgba(201,169,110,.2); padding: .3rem 1rem; border-radius: 999px; }
+
+  /* Countdown */
+  .countdown-section { padding: 4rem 2rem; text-align: center; background: rgba(201,169,110,.03); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .countdown-grid { display: flex; align-items: flex-end; justify-content: center; gap: .75rem; margin: 2rem 0 1rem; flex-wrap: wrap; }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+  .cd-n { font-family: var(--font-serif); font-size: clamp(2.5rem,6vw,5rem); color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+  .cd-l { font-size: .65rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(245,239,230,.3); }
+  .cd-sep { font-family: var(--font-serif); font-size: 3rem; color: rgba(201,169,110,.3); line-height: 1; padding-bottom: .5rem; }
+  .countdown-sub { font-size: .875rem; color: rgba(245,239,230,.35); }
+  .countdown-sub strong { color: var(--gold); }
+
+  /* Contents */
+  .vault-contents { padding-bottom: 5rem; }
+  .contents-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
+  .content-type { background: var(--deep-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: all .3s; }
+  .content-type:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .ct-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .content-type h3 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ivory); margin-bottom: .5rem; }
+  .content-type p { font-size: .875rem; color: rgba(245,239,230,.55); line-height: 1.65; }
+
+  /* Unlock experience */
+  .unlock-section { padding: 6rem 5rem; background: radial-gradient(ellipse at 30% 50%, rgba(201,169,110,.06), transparent 60%); }
+  .unlock-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .unlock-visual { display: flex; justify-content: center; }
+  .unlock-phone { width: 260px; background: #111; border-radius: 32px; padding: 1.5rem 1rem; border: 1px solid rgba(201,169,110,.2); box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 40px rgba(201,169,110,.08); }
+  .unlock-screen { display: flex; flex-direction: column; gap: 1rem; }
+  .unlock-screen-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(245,239,230,.3); text-align: center; }
+  .unlock-nodes-preview { display: flex; flex-direction: column; gap: .5rem; }
+  .unl-node { display: flex; align-items: center; gap: .75rem; background: rgba(201,169,110,.06); border: 1px solid rgba(201,169,110,.2); border-radius: 10px; padding: .6rem .75rem; position: relative; animation: unl-glow 2s ease-in-out infinite; }
+  @keyframes unl-glow { 0%,100% { border-color: rgba(201,169,110,.2); } 50% { border-color: rgba(201,169,110,.5); box-shadow: 0 0 12px rgba(201,169,110,.15); } }
+  .unl-pulse { position: absolute; inset: -1px; border-radius: 10px; border: 1px solid rgba(201,169,110,.4); animation: pulse-ring 1.5s ease-out infinite; }
+  @keyframes pulse-ring { 0% { opacity:1; transform: scale(1); } 100% { opacity:0; transform: scale(1.06); } }
+  .unl-node span { font-size: 1.25rem; }
+  .unl-node small { font-size: .65rem; color: rgba(245,239,230,.5); }
+  .unl-nfc-prompt { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem; border: 1px dashed rgba(201,169,110,.3); border-radius: 12px; font-size: .72rem; color: var(--gold); position: relative; overflow: hidden; }
+  .unl-nfc-ring { position: absolute; width: 60px; height: 60px; border: 2px solid rgba(201,169,110,.2); border-radius: 50%; animation: nfc-expand 1.5s ease-out infinite; }
+  @keyframes nfc-expand { 0% { transform: scale(0); opacity:1; } 100% { transform: scale(3); opacity:0; } }
+  .unl-birthday { display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: .75rem; color: var(--gold); font-family: var(--font-serif); font-style: italic; }
+
+  /* CTA */
+  .vault-cta-section { padding: 6rem 2.5rem; background: radial-gradient(ellipse at center, rgba(201,169,110,.06), transparent 60%); border-top: 1px solid var(--border); }
+  .vault-cta-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .vault-ltv-note { margin-top: 1.5rem; font-size: .75rem; color: rgba(245,239,230,.3); }
+
+  /* Text helpers (duplicated from global for specificity) */
+  .label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .heading { font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3rem); line-height: 1.2; color: var(--ivory); }
+  .heading em { color: var(--gold); font-style: italic; }
+  .body-text { font-size: 1.05rem; color: rgba(245,239,230,.65); line-height: 1.75; max-width: 600px; margin: 0 auto; }
+  .divider { width: 48px; height: 2px; background: var(--gold); margin: 1.5rem auto; border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    .vault-hero { grid-template-columns: 1fr; padding: 4rem 2rem; }
+    .contents-grid { grid-template-columns: 1fr; }
+    .unlock-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .unlock-section { padding: 4rem 2rem; }
+  }
+</style>

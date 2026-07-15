@@ -1,0 +1,408 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Heritage Map — Aeterna" description="Your family's interactive multi-generational globe. Click a country to explore the memories pinned there.">
+  <div id="map-root">
+    <nav class="nav">
+      <a href="/" class="nav-logo">Aeterna</a>
+      <ul class="nav-links">
+        <li><a href="/map" style="color:var(--gold)">Heritage Map</a></li>
+        <li><a href="/vault">The Vault</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+      </ul>
+      <a href="/onboard" class="nav-cta">+ Add memory</a>
+    </nav>
+
+    <div class="map-layout">
+      <!-- Sidebar -->
+      <aside class="map-sidebar" id="map-sidebar">
+        <div class="sidebar-header">
+          <h2>Family Heritage Map</h2>
+          <p>Click any node to explore memories</p>
+        </div>
+
+        <div class="sidebar-search">
+          <input type="text" placeholder="Search locations…" class="search-input" />
+        </div>
+
+        <div class="sidebar-nodes" id="sidebar-nodes">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="sidebar-detail" id="sidebar-detail" style="display:none">
+          <!-- populated when node selected -->
+        </div>
+      </aside>
+
+      <!-- Globe container -->
+      <div class="globe-wrap" id="globe-wrap">
+        <canvas id="globe-canvas"></canvas>
+        <div class="globe-overlay">
+          <div class="globe-hint" id="globe-hint">Drag to rotate · Click a node to explore</div>
+        </div>
+        <!-- Prompt ticker -->
+        <div class="prompt-ticker" id="prompt-ticker">
+          <span class="ticker-label">🤖 Weekly prompt</span>
+          <span class="ticker-text" id="ticker-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Sample family data — in production this comes from Wix Data API
+  const FAMILY_NODES = [
+    {
+      id: 'madrid-1952',
+      lat: 40.4168, lng: -3.7038,
+      label: 'Madrid, Spain',
+      year: 1952,
+      persona: 'historian',
+      type: 'ancestor',
+      title: 'Great-Grandfather arrives',
+      description: 'Manuel Rodriguez left Galicia for Madrid to work at the port. This is where the family story begins.',
+      media: ['audio'],
+      color: '#c9a96e',
+      size: 14,
+    },
+    {
+      id: 'lisbon-1978',
+      lat: 38.7223, lng: -9.1393,
+      label: 'Lisbon, Portugal',
+      year: 1978,
+      persona: 'companion',
+      type: 'family',
+      title: 'Family dog, Lua, joins the family',
+      description: 'Dad grew up here alongside Lua, a golden retriever who appears in almost every photograph from this era.',
+      media: ['photo', 'video'],
+      color: '#8b6914',
+      size: 12,
+    },
+    {
+      id: 'paris-1994',
+      lat: 48.8566, lng: 2.3522,
+      label: 'Paris, France',
+      year: 1994,
+      persona: 'origin',
+      type: 'family',
+      title: 'Parents meet',
+      description: 'Mum and Dad met at the Sorbonne. Three years later they were married at Notre-Dame.',
+      media: ['photo'],
+      color: '#6b8dd6',
+      size: 12,
+    },
+    {
+      id: 'london-2006',
+      lat: 51.5074, lng: -0.1278,
+      label: 'London, UK',
+      year: 2006,
+      persona: 'origin',
+      type: 'milestone',
+      title: 'You were born',
+      description: 'Born at St Thomas\' Hospital. First breath. First cry. The map expands.',
+      media: ['photo', 'video', 'document'],
+      color: '#6b8dd6',
+      size: 16,
+    },
+    {
+      id: 'london-2024-vault',
+      lat: 51.48, lng: -0.05,
+      label: 'London, UK',
+      year: 2024,
+      persona: 'origin',
+      type: 'vault',
+      title: '🔒 Locked until 2042',
+      description: 'This node is sealed. It will unlock on your 18th birthday.',
+      media: [],
+      color: 'rgba(201,169,110,0.4)',
+      size: 18,
+      locked: true,
+    },
+  ];
+
+  const PROMPTS = [
+    '"Week 20: What did it feel like hearing the heartbeat today?"',
+    '"Describe the exact moment you brought them home from the shelter."',
+    '"What was the hardest part about leaving Portugal for France?"',
+    '"What\'s a smell from childhood that instantly takes you home?"',
+    '"If your dog could speak one word, what would it be?"',
+    '"What do you want them to know about this moment in the world?"',
+  ];
+
+  let selectedNode: typeof FAMILY_NODES[0] | null = null;
+  let promptIdx = 0;
+  let globeInstance: any = null;
+
+  // Ticker rotation
+  const tickerEl = document.getElementById('ticker-text')!;
+  function rotateTicker() {
+    tickerEl.style.opacity = '0';
+    setTimeout(() => {
+      tickerEl.textContent = PROMPTS[promptIdx % PROMPTS.length];
+      promptIdx++;
+      tickerEl.style.opacity = '1';
+    }, 400);
+  }
+  rotateTicker();
+  setInterval(rotateTicker, 6000);
+
+  // Populate sidebar node list
+  function renderSidebarNodes() {
+    const container = document.getElementById('sidebar-nodes')!;
+    container.innerHTML = FAMILY_NODES.map(node => `
+      <div class="node-item ${selectedNode?.id === node.id ? 'node-item-active' : ''} ${node.locked ? 'node-item-locked' : ''}"
+           onclick="window.__aeternaSelectNode('${node.id}')">
+        <div class="node-item-dot" style="background:${node.color}"></div>
+        <div class="node-item-info">
+          <strong>${node.title}</strong>
+          <small>${node.label} · ${node.year}</small>
+        </div>
+        <div class="node-item-type">${typeIcon(node.type)}</div>
+      </div>
+    `).join('');
+  }
+
+  function typeIcon(type: string) {
+    return { ancestor: '👴', family: '🏡', milestone: '⭐', vault: '🔒' }[type] ?? '📍';
+  }
+
+  function renderNodeDetail(node: typeof FAMILY_NODES[0]) {
+    const detail = document.getElementById('sidebar-detail')!;
+    const nodes = document.getElementById('sidebar-nodes')!;
+    nodes.style.display = 'none';
+    detail.style.display = 'flex';
+    detail.innerHTML = `
+      <button class="detail-back" onclick="window.__aeternaCloseDetail()">← All locations</button>
+      <div class="detail-header">
+        <div class="detail-dot" style="background:${node.color}"></div>
+        <div>
+          <div class="detail-location">${node.label} · ${node.year}</div>
+          <h3 class="detail-title">${node.title}</h3>
+        </div>
+      </div>
+      ${node.locked
+        ? `<div class="detail-locked">
+            <div class="detail-lock-icon">🔒</div>
+            <p>This node is sealed in the Digital Trust Fund.</p>
+            <div class="detail-countdown" id="detail-countdown"></div>
+            <small>Opens on the 18th birthday</small>
+          </div>`
+        : `<p class="detail-desc">${node.description}</p>
+           ${node.media.length > 0 ? `
+             <div class="detail-media">
+               ${node.media.map(m => `<div class="media-chip">${mediaIcon(m)} ${m}</div>`).join('')}
+             </div>` : ''}
+           <button class="detail-add-btn" onclick="alert('Memory upload — coming soon!')">+ Add a memory here</button>`
+      }
+    `;
+    if (node.locked) startCountdown();
+  }
+
+  function mediaIcon(m: string) {
+    return { audio: '🎙️', photo: '📷', video: '🎬', document: '📄' }[m] ?? '📎';
+  }
+
+  function startCountdown() {
+    const el = document.getElementById('detail-countdown');
+    if (!el) return;
+    const target = new Date('2042-01-01').getTime();
+    function tick() {
+      const diff = target - Date.now();
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.innerHTML = `<span>${d}</span>d <span>${h}</span>h <span>${m}</span>m <span>${s}</span>s`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  (window as any).__aeternaSelectNode = (id: string) => {
+    selectedNode = FAMILY_NODES.find(n => n.id === id) ?? null;
+    renderSidebarNodes();
+    if (selectedNode) renderNodeDetail(selectedNode);
+    if (globeInstance && selectedNode) {
+      globeInstance.pointOfView({ lat: selectedNode.lat, lng: selectedNode.lng, altitude: 1.8 }, 800);
+    }
+  };
+
+  (window as any).__aeternaCloseDetail = () => {
+    selectedNode = null;
+    const detail = document.getElementById('sidebar-detail')!;
+    const nodes = document.getElementById('sidebar-nodes')!;
+    detail.style.display = 'none';
+    nodes.style.display = 'flex';
+    renderSidebarNodes();
+  };
+
+  // --- Globe ---
+  async function initGlobe() {
+    // Dynamically import globe.gl (client-side only)
+    const { default: Globe } = await import('globe.gl');
+
+    const wrap = document.getElementById('globe-wrap')!;
+    const W = wrap.clientWidth;
+    const H = wrap.clientHeight;
+
+    globeInstance = Globe({ animateIn: true })(wrap);
+
+    globeInstance
+      .width(W)
+      .height(H)
+      .backgroundColor('rgba(0,0,0,0)')
+      .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
+      .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+      .atmosphereColor('#c9a96e')
+      .atmosphereAltitude(0.12)
+      // Points (nodes)
+      .pointsData(FAMILY_NODES)
+      .pointLat('lat')
+      .pointLng('lng')
+      .pointColor('color')
+      .pointRadius('size')
+      .pointAltitude(0.01)
+      .pointLabel((d: any) => `
+        <div style="background:rgba(13,17,23,.95);border:1px solid rgba(201,169,110,.3);border-radius:8px;padding:.6rem 1rem;font-family:Inter,sans-serif;">
+          <strong style="color:#f5efe6;font-size:.85rem">${d.title}</strong><br/>
+          <small style="color:rgba(245,239,230,.5)">${d.label} · ${d.year}</small>
+        </div>
+      `)
+      .onPointClick((point: any) => {
+        (window as any).__aeternaSelectNode(point.id);
+      })
+      // Arcs between nodes
+      .arcsData([
+        { startLat: 40.4168, startLng: -3.7038, endLat: 38.7223, endLng: -9.1393 },
+        { startLat: 38.7223, startLng: -9.1393, endLat: 48.8566, endLng: 2.3522 },
+        { startLat: 48.8566, startLng: 2.3522, endLat: 51.5074, endLng: -0.1278 },
+      ])
+      .arcColor(() => ['rgba(201,169,110,0.6)', 'rgba(201,169,110,0)'])
+      .arcDashLength(0.4)
+      .arcDashGap(0.15)
+      .arcDashAnimateTime(2500)
+      .arcStroke(0.4);
+
+    // Auto-rotate
+    globeInstance.controls().autoRotate = true;
+    globeInstance.controls().autoRotateSpeed = 0.4;
+
+    // Initial view
+    globeInstance.pointOfView({ lat: 45, lng: -5, altitude: 2.2 }, 1000);
+
+    window.addEventListener('resize', () => {
+      globeInstance.width(wrap.clientWidth).height(wrap.clientHeight);
+    });
+  }
+
+  renderSidebarNodes();
+  initGlobe().catch(err => {
+    // Fallback if globe fails to load
+    console.warn('Globe load error:', err);
+    const wrap = document.getElementById('globe-wrap')!;
+    wrap.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:rgba(245,239,230,.4)">
+        <div style="font-size:4rem">🌍</div>
+        <p>Heritage map loading…</p>
+        <small>Enable WebGL in your browser for the full 3D experience.</small>
+      </div>
+    `;
+  });
+</script>
+
+<style>
+  #map-root { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  .map-layout { flex: 1; display: grid; grid-template-columns: 360px 1fr; overflow: hidden; }
+
+  /* Sidebar */
+  .map-sidebar {
+    background: var(--deep-2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-top: 5rem;
+  }
+  .sidebar-header { padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border); }
+  .sidebar-header h2 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--ivory); margin-bottom: .25rem; }
+  .sidebar-header p { font-size: .75rem; color: rgba(245,239,230,.35); }
+  .sidebar-search { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .search-input {
+    width: 100%; background: var(--deep); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: .6rem 1rem; font-size: .875rem;
+    color: var(--parchment); font-family: var(--font-sans); outline: none;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .sidebar-nodes { flex: 1; overflow-y: auto; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; }
+  .sidebar-nodes::-webkit-scrollbar { width: 4px; }
+  .sidebar-nodes::-webkit-scrollbar-track { background: transparent; }
+  .sidebar-nodes::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .node-item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .75rem 1rem; border-radius: var(--radius);
+    cursor: pointer; border: 1px solid transparent;
+    transition: all .2s;
+  }
+  .node-item:hover { background: rgba(201,169,110,.05); border-color: var(--border); }
+  .node-item-active { background: rgba(201,169,110,.08); border-color: rgba(201,169,110,.3); }
+  .node-item-locked { opacity: .5; }
+  .node-item-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .node-item-info { flex: 1; min-width: 0; }
+  .node-item-info strong { display: block; font-size: .85rem; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .node-item-info small { font-size: .72rem; color: rgba(245,239,230,.4); }
+  .node-item-type { font-size: 1rem; flex-shrink: 0; }
+
+  /* Detail panel */
+  .sidebar-detail { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .detail-back { background: none; border: none; color: rgba(245,239,230,.4); font-size: .8rem; cursor: pointer; text-align: left; font-family: var(--font-sans); padding: 0; transition: color .2s; }
+  .detail-back:hover { color: var(--gold); }
+  .detail-header { display: flex; align-items: flex-start; gap: .75rem; }
+  .detail-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: .35rem; }
+  .detail-location { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: .25rem; }
+  .detail-title { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ivory); line-height: 1.3; }
+  .detail-desc { font-size: .875rem; color: rgba(245,239,230,.6); line-height: 1.65; }
+  .detail-media { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .media-chip { font-size: .72rem; background: rgba(201,169,110,.08); border: 1px solid var(--border); color: var(--gold); padding: .25rem .6rem; border-radius: 999px; }
+  .detail-add-btn { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); padding: .65rem 1.25rem; border-radius: 999px; font-size: .85rem; font-weight: 600; cursor: pointer; font-family: var(--font-sans); transition: all .2s; }
+  .detail-add-btn:hover { background: rgba(201,169,110,.08); }
+  .detail-locked { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; padding: 1.5rem 0; }
+  .detail-lock-icon { font-size: 3rem; filter: drop-shadow(0 0 12px rgba(201,169,110,.3)); animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .detail-locked p { font-size: .875rem; color: rgba(245,239,230,.5); }
+  .detail-locked small { font-size: .72rem; color: rgba(245,239,230,.3); }
+  .detail-countdown { font-size: 1.1rem; color: var(--gold); font-family: var(--font-serif); }
+  .detail-countdown span { font-size: 1.3rem; font-weight: 700; }
+
+  /* Globe */
+  .globe-wrap {
+    position: relative;
+    background: radial-gradient(ellipse at center, #0d1520 0%, #050709 100%);
+    overflow: hidden;
+  }
+  .globe-overlay { position: absolute; inset: 0; pointer-events: none; }
+  .globe-hint { position: absolute; bottom: 5rem; left: 50%; transform: translateX(-50%); font-size: .75rem; color: rgba(245,239,230,.25); text-align: center; white-space: nowrap; padding: .4rem 1rem; border: 1px solid rgba(201,169,110,.1); border-radius: 999px; }
+  .prompt-ticker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: .875rem 2rem;
+    background: rgba(13,17,23,.85);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .ticker-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); white-space: nowrap; }
+  .ticker-text { font-size: .875rem; color: rgba(245,239,230,.65); font-style: italic; transition: opacity .4s; }
+
+  @media (max-width: 768px) {
+    .map-layout { grid-template-columns: 1fr; }
+    .map-sidebar { display: none; }
+  }
+</style>
