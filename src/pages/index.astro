@@ -53,14 +53,37 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
-    <!-- Live 3D globe -->
-    <div class="hero-globe-wrap" id="hero-globe-wrap">
-      <!-- Subtle pulse shown while globe.gl initializes -->
-      <div class="globe-loader" id="globe-fallback"></div>
-      <!-- Scroll hint on the globe -->
-      <div class="globe-caption">
-        <span class="globe-caption-dot"></span>
-        <span>Live · Rotate · Click any node to explore</span>
+    <!-- Lifecycle orb -->
+    <div class="lifecycle-orb" id="lifecycle-orb">
+      <svg class="lc-svg" viewBox="0 0 480 480" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="lc-bg-grad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="rgba(201,169,110,0.1)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <circle cx="240" cy="240" r="234" fill="url(#lc-bg-grad)"/>
+        <circle cx="240" cy="240" r="234" stroke="rgba(201,169,110,0.18)" stroke-width="1"/>
+        <circle id="lc-arc" cx="240" cy="240" r="234"
+                stroke="rgba(201,169,110,0.6)" stroke-width="1.5" stroke-linecap="round"
+                stroke-dasharray="1470" stroke-dashoffset="1470"
+                transform="rotate(-90 240 240)"/>
+        <circle cx="240" cy="240" r="172" stroke="rgba(201,169,110,0.07)" stroke-width="1"/>
+        <!-- Stage dots at equal intervals around the ring -->
+        <circle class="lc-dot" id="lc-dot-0" cx="240" cy="6"   r="5"/>
+        <circle class="lc-dot" id="lc-dot-1" cx="444" cy="122" r="5"/>
+        <circle class="lc-dot" id="lc-dot-2" cx="444" cy="358" r="5"/>
+        <circle class="lc-dot" id="lc-dot-3" cx="240" cy="474" r="5"/>
+        <circle class="lc-dot" id="lc-dot-4" cx="36"  cy="358" r="5"/>
+        <circle class="lc-dot" id="lc-dot-5" cx="36"  cy="122" r="5"/>
+      </svg>
+      <div class="lc-center">
+        <div class="lc-stage" id="lcs-0"><span class="lc-icon">🌱</span><span class="lc-name">In the womb</span></div>
+        <div class="lc-stage" id="lcs-1"><span class="lc-icon">👶</span><span class="lc-name">Newborn</span></div>
+        <div class="lc-stage" id="lcs-2"><span class="lc-icon">🧒</span><span class="lc-name">Childhood</span></div>
+        <div class="lc-stage" id="lcs-3"><span class="lc-icon">🧑</span><span class="lc-name">Adulthood</span></div>
+        <div class="lc-stage" id="lcs-4"><span class="lc-icon">🧓</span><span class="lc-name">Later years</span></div>
+        <div class="lc-stage" id="lcs-5"><span class="lc-icon">👴</span><span class="lc-name">Legacy</span></div>
       </div>
     </div>
   </section>
@@ -525,35 +548,49 @@ import Layout from '../layouts/Layout.astro';
     border-radius: 999px;
   }
 
-  /* Hero globe */
-  .hero-globe-wrap {
+  /* ── LIFECYCLE ORB ──────────────────────── */
+  .lifecycle-orb {
     position: relative;
     z-index: 2;
-    width: 500px; height: 500px;
+    width: 480px; height: 480px;
     margin: 0 auto;
+    flex-shrink: 0;
   }
-
-  .globe-loader {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, rgba(201,169,110,0.06), transparent 65%);
-    animation: globe-pulse 3s ease-in-out infinite;
-  }
-  @keyframes globe-pulse { 0%,100% { opacity:.4; } 50% { opacity:1; } }
-
-  .globe-caption {
+  .lc-svg {
     position: absolute;
-    bottom: -2rem;
-    left: 50%; transform: translateX(-50%);
-    display: flex; align-items: center; gap: .4rem;
-    font-size: .72rem; color: rgba(245,239,230,.35);
+    inset: 0;
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+  .lc-dot { fill: rgba(201,169,110,0.2); transition: fill 0.5s; }
+  .lc-dot.lc-dot-active {
+    fill: rgba(201,169,110,0.9);
+    filter: drop-shadow(0 0 6px rgba(201,169,110,0.8));
+  }
+  #lc-arc { transition: stroke-dashoffset 1s ease; }
+  .lc-center {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lc-stage {
+    position: absolute;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    opacity: 0;
+    transform: scale(0.82) translateY(8px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+    pointer-events: none;
+  }
+  .lc-stage.lc-active { opacity: 1; transform: scale(1) translateY(0); }
+  .lc-icon {
+    font-size: 6rem; line-height: 1; display: block;
+    filter: drop-shadow(0 0 28px rgba(201,169,110,0.5));
+  }
+  .lc-name {
+    font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.16em; color: rgba(201,169,110,0.7);
     white-space: nowrap;
   }
-  .globe-caption-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--gold); opacity: .6;
-    animation: badge-pulse 2s ease-in-out infinite;
-  }
+
 
 
   /* ── TEXT HELPERS ────────────────────────── */
@@ -836,13 +873,13 @@ import Layout from '../layouts/Layout.astro';
   /* ── RESPONSIVE ──────────────────────────── */
   @media (max-width: 1024px) {
     .hero { padding: 8rem 3rem 4rem; gap: 2rem; }
-    .hero-globe-wrap { width: 400px; height: 400px; }
+    .lifecycle-orb { width: 400px; height: 400px; }
   }
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; text-align: center; }
     .hero-content { display: flex; flex-direction: column; align-items: center; }
     .hero-sub { text-align: center; }
-    .hero-globe-wrap { display: none; }
+    .lifecycle-orb { display: none; }
     .statement-inner { grid-template-columns: 1fr; padding: 4rem 1.5rem 2rem; }
     .statement-line { display: none; }
     .statement-tags { padding: 0 1.5rem 4rem; }
@@ -996,58 +1033,45 @@ import Layout from '../layouts/Layout.astro';
   updateVault();
   setInterval(updateVault, 60000);
 
-  // ─── Live WebGL globe in hero ─────────────────────────────────────
-  async function initHeroGlobe() {
-    const wrap = document.getElementById('hero-globe-wrap');
-    if (!wrap || window.innerWidth < 900) return;
+  // ─── Lifecycle orb animation ──────────────────────────────────────
+  (function initLifecycle() {
+    const STAGES = 6;
+    const INTERVAL = 2800;
+    const CIRC = 2 * Math.PI * 234;
 
-    const { default: Globe } = await import('globe.gl');
-    const fallback = document.getElementById('globe-fallback');
-    if (fallback) fallback.style.opacity = '0';
+    const arc = document.getElementById('lc-arc') as SVGCircleElement | null;
+    const dots = Array.from({ length: STAGES }, (_, i) => document.getElementById('lc-dot-' + i));
+    const stages = Array.from({ length: STAGES }, (_, i) => document.getElementById('lcs-' + i));
+    if (!arc || !stages[0]) return;
 
-    const NODES = [
-      { lat: 40.4168, lng: -3.7038, label: 'Madrid', color: '#c9a96e', size: 5 },
-      { lat: 38.7223, lng: -9.1393, label: 'Lisbon',  color: '#8b6914', size: 4 },
-      { lat: 48.8566, lng: 2.3522,  label: 'Paris',   color: '#6b8dd6', size: 4 },
-      { lat: 51.5074, lng: -0.1278, label: 'London',  color: '#6b8dd6', size: 5 },
-    ];
+    let current = 0;
 
-    const g = Globe({ animateIn: true })(wrap);
-    g.width(wrap.offsetWidth)
-     .height(wrap.offsetHeight)
-     .backgroundColor('rgba(0,0,0,0)')
-     .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
-     .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
-     .atmosphereColor('#c9a96e')
-     .atmosphereAltitude(0.12)
-     .pointsData(NODES)
-     .pointLat('lat').pointLng('lng')
-     .pointColor('color')
-     .pointRadius((d: any) => d.size)
-     .pointAltitude(0.01)
-     .pointLabel((d: any) => `<div style="background:rgba(13,17,23,.9);border:1px solid rgba(201,169,110,.3);border-radius:6px;padding:.4rem .75rem;font-family:Inter,sans-serif;font-size:.78rem;color:#f5efe6">${d.label}</div>`)
-     .arcsData([
-       { startLat: 40.4168, startLng: -3.7038, endLat: 38.7223, endLng: -9.1393 },
-       { startLat: 38.7223, startLng: -9.1393, endLat: 48.8566, endLng: 2.3522 },
-       { startLat: 48.8566, startLng: 2.3522,  endLat: 51.5074, endLng: -0.1278 },
-     ])
-     .arcColor(() => ['rgba(201,169,110,0.7)', 'rgba(201,169,110,0)'])
-     .arcDashLength(0.3)
-     .arcDashGap(0.12)
-     .arcDashAnimateTime(2000)
-     .arcStroke(0.35);
+    function setArc(idx: number, animate: boolean) {
+      const offset = CIRC * (1 - (idx + 1) / STAGES);
+      if (!animate) {
+        arc!.style.transition = 'none';
+        arc!.style.strokeDashoffset = CIRC.toString();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          arc!.style.transition = 'stroke-dashoffset 1s ease';
+          arc!.style.strokeDashoffset = offset.toString();
+        }));
+      } else {
+        arc!.style.transition = 'stroke-dashoffset 1s ease';
+        arc!.style.strokeDashoffset = offset.toString();
+      }
+    }
 
-    g.controls().autoRotate = true;
-    g.controls().autoRotateSpeed = 0.5;
-    g.controls().enableZoom = false;
-    g.controls().enablePan = false;
-    g.pointOfView({ lat: 44, lng: 0, altitude: 2.1 }, 800);
+    stages[0]!.classList.add('lc-active');
+    dots[0]!.classList.add('lc-dot-active');
+    setTimeout(() => setArc(0, false), 80);
 
-    if (fallback) fallback.remove();
-    window.addEventListener('resize', () => {
-      if (wrap) g.width(wrap.offsetWidth).height(wrap.offsetHeight);
-    });
-  }
-
-  initHeroGlobe().catch(() => {});
+    setInterval(() => {
+      stages[current]!.classList.remove('lc-active');
+      dots[current]!.classList.remove('lc-dot-active');
+      current = (current + 1) % STAGES;
+      stages[current]!.classList.add('lc-active');
+      dots[current]!.classList.add('lc-dot-active');
+      setArc(current, current !== 0);
+    }, INTERVAL);
+  })();
 </script>
