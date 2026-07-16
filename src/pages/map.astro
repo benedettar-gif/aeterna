@@ -70,51 +70,34 @@ try {
       <a href="/pricing" class="nav-cta" style="display:none" id="nav-cta-desktop">+ Add memory</a>
     </nav>
 
-    <div class="map-layout">
-      <!-- Sidebar -->
-      <aside class="map-sidebar" id="map-sidebar">
-        <div class="sidebar-header">
-          <h2>Family Heritage Map</h2>
-          <p>Click any node to explore memories</p>
-          <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">✕</button>
+    <div class="memory-layout">
+      <div class="memory-header">
+        <div>
+          <h1>Family Heritage Map</h1>
+          <p>A record of every place that shaped your family's story.</p>
         </div>
-
-        <div class="sidebar-search">
-          <input type="text" placeholder="Search locations…" class="search-input" id="search-input" />
-        </div>
-
-        <div class="sidebar-nodes" id="sidebar-nodes">
-          <!-- populated by JS -->
-        </div>
-
-        <div class="sidebar-detail" id="sidebar-detail" style="display:none">
-          <!-- populated when node selected -->
-        </div>
-
-        <!-- Add memory CTA at bottom of sidebar -->
-        <div class="sidebar-add" id="sidebar-add" style="display:none">
-          <button class="sidebar-add-btn" id="open-add-modal">+ Add a memory</button>
-        </div>
-      </aside>
-
-      <!-- Globe container -->
-      <div class="globe-wrap" id="globe-wrap">
-        <canvas id="globe-canvas"></canvas>
-        <div class="globe-overlay">
-          <div class="globe-hint" id="globe-hint">Drag to rotate · Click a node to explore</div>
-        </div>
-        <!-- Prompt ticker -->
-        <div class="prompt-ticker" id="prompt-ticker">
-          <span class="ticker-label">🤖 Weekly prompt</span>
-          <span class="ticker-text" id="ticker-text"></span>
+        <div class="memory-header-actions">
+          <div class="memory-search-wrap">
+            <input type="text" placeholder="Search locations…" class="search-input" id="search-input" />
+          </div>
+          <button class="memory-add-btn" id="open-add-modal" style="display:none">+ Add a memory</button>
         </div>
       </div>
-    </div>
 
-    <!-- Floating add button lives outside globe-wrap so globe.gl doesn't remove it -->
-    <button class="globe-add-btn" id="globe-add-btn" style="display:none" aria-label="Add memory">
-      <span>+</span>
-    </button>
+      <!-- Prompt ticker -->
+      <div class="prompt-ticker" id="prompt-ticker">
+        <span class="ticker-label">🤖 Weekly prompt</span>
+        <span class="ticker-text" id="ticker-text"></span>
+      </div>
+
+      <div class="memory-nodes" id="sidebar-nodes">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="memory-detail" id="sidebar-detail" style="display:none">
+        <!-- populated when node selected -->
+      </div>
+    </div>
   </div>
 
   <!-- Add Memory Modal -->
@@ -288,7 +271,6 @@ try {
 
   let selectedNode: typeof FAMILY_NODES[0] | null = null;
   let promptIdx = 0;
-  let globeInstance: any = null;
 
   // Ticker rotation
   const tickerEl = document.getElementById('ticker-text')!;
@@ -328,6 +310,7 @@ try {
     const nodes = document.getElementById('sidebar-nodes')!;
     nodes.style.display = 'none';
     detail.style.display = 'flex';
+    detail.style.flexDirection = 'column';
     detail.innerHTML = `
       <button class="detail-back" onclick="window.__aeternaCloseDetail()">← All locations</button>
       <div class="detail-header">
@@ -379,9 +362,6 @@ try {
     selectedNode = FAMILY_NODES.find(n => n.id === id) ?? null;
     renderSidebarNodes();
     if (selectedNode) renderNodeDetail(selectedNode);
-    if (globeInstance && selectedNode) {
-      globeInstance.pointOfView({ lat: selectedNode.lat, lng: selectedNode.lng, altitude: 1.8 }, 800);
-    }
   };
 
   (window as any).__aeternaCloseDetail = () => {
@@ -390,84 +370,15 @@ try {
     const nodes = document.getElementById('sidebar-nodes')!;
     detail.style.display = 'none';
     nodes.style.display = 'flex';
+    nodes.style.flexDirection = 'column';
     renderSidebarNodes();
   };
 
-  // --- Globe ---
-  async function initGlobe() {
-    // Dynamically import globe.gl (client-side only)
-    const { default: Globe } = await import('globe.gl');
-
-    const wrap = document.getElementById('globe-wrap')!;
-    const W = wrap.clientWidth;
-    const H = wrap.clientHeight;
-
-    globeInstance = Globe({ animateIn: true })(wrap);
-
-    globeInstance
-      .width(W)
-      .height(H)
-      .backgroundColor('rgba(0,0,0,0)')
-      .globeImageUrl(null)
-      .bumpImageUrl(null)
-      .showAtmosphere(false)
-      .showGraticules(false)
-      // Points (nodes)
-      .pointsData(FAMILY_NODES)
-      .pointLat('lat')
-      .pointLng('lng')
-      .pointColor('color')
-      .pointRadius('size')
-      .pointAltitude(0.01)
-      .pointLabel((d: any) => `
-        <div style="background:rgba(13,17,23,.95);border:1px solid rgba(201,169,110,.3);border-radius:8px;padding:.6rem 1rem;font-family:Inter,sans-serif;">
-          <strong style="color:#f5efe6;font-size:.85rem">${d.title}</strong><br/>
-          <small style="color:rgba(245,239,230,.5)">${d.label} · ${d.year}</small>
-        </div>
-      `)
-      .onPointClick((point: any) => {
-        (window as any).__aeternaSelectNode(point.id);
-      })
-      // Arcs between nodes
-      .arcsData([
-        { startLat: 40.4168, startLng: -3.7038, endLat: 38.7223, endLng: -9.1393 },
-        { startLat: 38.7223, startLng: -9.1393, endLat: 48.8566, endLng: 2.3522 },
-        { startLat: 48.8566, startLng: 2.3522, endLat: 51.5074, endLng: -0.1278 },
-      ])
-      .arcColor(() => ['rgba(201,169,110,0.6)', 'rgba(201,169,110,0)'])
-      .arcDashLength(0.4)
-      .arcDashGap(0.15)
-      .arcDashAnimateTime(2500)
-      .arcStroke(0.4);
-
-    // Auto-rotate
-    globeInstance.controls().autoRotate = true;
-    globeInstance.controls().autoRotateSpeed = 0.4;
-
-    // Initial view
-    globeInstance.pointOfView({ lat: 45, lng: -5, altitude: 2.2 }, 1000);
-
-    window.addEventListener('resize', () => {
-      globeInstance.width(wrap.clientWidth).height(wrap.clientHeight);
-    });
-  }
-
   // Show add-memory UI for logged-in users
   if (isLoggedIn) {
-    const addBtn = document.getElementById('globe-add-btn');
-    const sidebarAdd = document.getElementById('sidebar-add');
-    if (addBtn) addBtn.style.display = 'flex';
-    if (sidebarAdd) sidebarAdd.style.display = 'block';
+    const addBtn = document.getElementById('open-add-modal');
+    if (addBtn) addBtn.style.display = 'inline-flex';
   }
-
-  // ---- Mobile sidebar toggle ----
-  const sidebar = document.getElementById('map-sidebar')!;
-  document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
-    sidebar.classList.toggle('sidebar-open');
-  });
-  document.getElementById('sidebar-close')?.addEventListener('click', () => {
-    sidebar.classList.remove('sidebar-open');
-  });
 
   // ---- Search filter ----
   document.getElementById('search-input')?.addEventListener('input', (e) => {
@@ -495,7 +406,6 @@ try {
   }
 
   document.getElementById('open-add-modal')?.addEventListener('click', openAddModal);
-  document.getElementById('globe-add-btn')?.addEventListener('click', openAddModal);
   document.getElementById('modal-close')?.addEventListener('click', closeAddModal);
   document.getElementById('modal-cancel')?.addEventListener('click', closeAddModal);
   document.getElementById('add-modal')?.addEventListener('click', (e) => {
@@ -577,10 +487,6 @@ try {
       };
       FAMILY_NODES = [...FAMILY_NODES, newNode];
       renderSidebarNodes();
-      if (globeInstance) {
-        globeInstance.pointsData(FAMILY_NODES);
-        globeInstance.pointOfView({ lat: newNode.lat, lng: newNode.lng, altitude: 1.8 }, 800);
-      }
       closeAddModal();
     } catch (err: any) {
       errorEl.textContent = err.message ?? 'Something went wrong. Try again.';
@@ -592,48 +498,57 @@ try {
   });
 
   renderSidebarNodes();
-  initGlobe().catch(err => {
-    // Fallback if globe fails to load
-    console.warn('Globe load error:', err);
-    const wrap = document.getElementById('globe-wrap')!;
-    wrap.innerHTML = `
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:rgba(245,239,230,.4)">
-        <div style="font-size:4rem">🌍</div>
-        <p>Heritage map loading…</p>
-        <small>Enable WebGL in your browser for the full 3D experience.</small>
-      </div>
-    `;
-  });
 </script>
 
 <style>
-  #map-root { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  #map-root { min-height: 100vh; display: flex; flex-direction: column; }
 
-  .map-layout { flex: 1; display: grid; grid-template-columns: 360px 1fr; overflow: hidden; }
-
-  /* Sidebar */
-  .map-sidebar {
-    background: var(--deep-2);
-    border-right: 1px solid var(--border);
+  /* Main memory layout */
+  .memory-layout {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    padding-top: 5rem;
+    gap: 2rem;
   }
-  .sidebar-header { padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border); }
-  .sidebar-header h2 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--ivory); margin-bottom: .25rem; }
-  .sidebar-header p { font-size: .75rem; color: rgba(245,239,230,.35); }
-  .sidebar-search { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .memory-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .memory-header h1 { font-family: var(--font-serif); font-size: 2rem; color: var(--ivory); margin-bottom: .35rem; }
+  .memory-header p { font-size: .9rem; color: rgba(245,239,230,.45); }
+  .memory-header-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .memory-search-wrap { display: flex; }
+  .memory-add-btn {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: .6rem 1.25rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .memory-add-btn:hover { background: rgba(201,169,110,.08); }
+
+  .memory-nodes { display: flex; flex-direction: column; gap: .5rem; }
+  .memory-detail { display: flex; flex-direction: column; gap: 1rem; }
+
   .search-input {
-    width: 100%; background: var(--deep); border: 1px solid var(--border);
+    width: 260px; background: var(--deep); border: 1px solid var(--border);
     border-radius: var(--radius); padding: .6rem 1rem; font-size: .875rem;
     color: var(--parchment); font-family: var(--font-sans); outline: none;
   }
   .search-input:focus { border-color: var(--gold); }
-  .sidebar-nodes { flex: 1; overflow-y: auto; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; }
-  .sidebar-nodes::-webkit-scrollbar { width: 4px; }
-  .sidebar-nodes::-webkit-scrollbar-track { background: transparent; }
-  .sidebar-nodes::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
   .node-item {
     display: flex; align-items: center; gap: .75rem;
@@ -651,7 +566,7 @@ try {
   .node-item-type { font-size: 1rem; flex-shrink: 0; }
 
   /* Detail panel */
-  .sidebar-detail { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .memory-detail { flex: 1; padding: 1rem 0; display: flex; flex-direction: column; gap: 1rem; }
   .detail-back { background: none; border: none; color: rgba(245,239,230,.4); font-size: .8rem; cursor: pointer; text-align: left; font-family: var(--font-sans); padding: 0; transition: color .2s; }
   .detail-back:hover { color: var(--gold); }
   .detail-header { display: flex; align-items: flex-start; gap: .75rem; }
@@ -671,91 +586,18 @@ try {
   .detail-countdown { font-size: 1.1rem; color: var(--gold); font-family: var(--font-serif); }
   .detail-countdown span { font-size: 1.3rem; font-weight: 700; }
 
-  /* Globe */
-  .globe-wrap {
-    position: relative;
-    background: radial-gradient(ellipse at center, #0d1520 0%, #050709 100%);
-    overflow: hidden;
-  }
-  .globe-overlay { position: absolute; inset: 0; pointer-events: none; }
-  .globe-hint { position: absolute; bottom: 5rem; left: 50%; transform: translateX(-50%); font-size: .75rem; color: rgba(245,239,230,.25); text-align: center; white-space: nowrap; padding: .4rem 1rem; border: 1px solid rgba(201,169,110,.1); border-radius: 999px; }
+  /* Prompt ticker */
   .prompt-ticker {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: .875rem 2rem;
-    background: rgba(13,17,23,.85);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--border);
+    padding: .875rem 1.5rem;
+    background: rgba(201,169,110,.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     display: flex;
     align-items: center;
     gap: 1rem;
   }
   .ticker-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); white-space: nowrap; }
   .ticker-text { font-size: .875rem; color: rgba(245,239,230,.65); font-style: italic; transition: opacity .4s; }
-
-  /* Floating add button — fixed so globe.gl can't remove it */
-  .globe-add-btn {
-    position: fixed;
-    bottom: 5.5rem;
-    right: 1.5rem;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: var(--deep);
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 20px rgba(201,169,110,0.4);
-    transition: all .2s;
-    z-index: 10;
-  }
-  .globe-add-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(201,169,110,0.5); }
-
-  /* Sidebar add footer */
-  .sidebar-add { padding: 1rem 1.25rem; border-top: 1px solid var(--border); }
-  .sidebar-add-btn {
-    width: 100%;
-    background: transparent;
-    border: 1.5px solid var(--gold);
-    color: var(--gold);
-    padding: .7rem;
-    border-radius: var(--radius);
-    font-size: .85rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    transition: all .2s;
-  }
-  .sidebar-add-btn:hover { background: rgba(201,169,110,.08); }
-
-  /* Mobile sidebar toggle */
-  .sidebar-toggle {
-    display: none;
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--parchment);
-    padding: .35rem .6rem;
-    border-radius: 8px;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-  .sidebar-close {
-    display: none;
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: none;
-    border: none;
-    color: rgba(245,239,230,.5);
-    font-size: 1.1rem;
-    cursor: pointer;
-  }
 
   /* Add Memory Modal */
   .add-modal-overlay {
@@ -898,29 +740,11 @@ try {
   .modal-submit:hover { background: var(--gold-light); }
   .modal-submit:disabled { opacity: .6; cursor: not-allowed; }
 
-  @media (max-width: 768px) {
-    .map-layout { grid-template-columns: 1fr; position: relative; }
-
-    .map-sidebar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(320px, 85vw);
-      z-index: 50;
-      transform: translateX(-100%);
-      transition: transform .3s ease;
-      padding-top: 4rem;
-    }
-    .map-sidebar.sidebar-open { transform: translateX(0); }
-
-    .sidebar-toggle { display: block; }
-    .sidebar-close { display: block; }
-
-    .globe-wrap { height: 100%; }
-
+  @media (max-width: 640px) {
+    .memory-layout { padding: 5rem 1rem 3rem; }
+    .memory-header { flex-direction: column; gap: 1rem; }
+    .search-input { width: 100%; }
     .form-row.two-col { flex-direction: column; }
-
     .add-modal-panel { padding: 1.25rem; }
   }
 </style>
