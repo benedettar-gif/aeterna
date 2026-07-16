@@ -84,6 +84,11 @@ try {
         </div>
       </div>
 
+      <!-- Rotating wireframe globe -->
+      <div class="globe-stage">
+        <canvas id="globe-canvas" aria-hidden="true"></canvas>
+      </div>
+
       <!-- Prompt ticker -->
       <div class="prompt-ticker" id="prompt-ticker">
         <span class="ticker-label">🤖 Weekly prompt</span>
@@ -498,6 +503,127 @@ try {
   });
 
   renderSidebarNodes();
+
+  // ---- Canvas wireframe globe ----
+  (function initCanvasGlobe() {
+    const canvas = document.getElementById('globe-canvas') as HTMLCanvasElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d')!;
+    const DPR = window.devicePixelRatio || 1;
+    const SIZE = 300;
+    canvas.width = SIZE * DPR;
+    canvas.height = SIZE * DPR;
+    canvas.style.width = SIZE + 'px';
+    canvas.style.height = SIZE + 'px';
+    ctx.scale(DPR, DPR);
+
+    const R = 130, cx = SIZE / 2, cy = SIZE / 2;
+
+    const NODES = [
+      { lat: 40.4168, lng: -3.7038, dot: '#c9a96e', glow: 'rgba(201,169,110,0.35)' },
+      { lat: 38.7223, lng: -9.1393, dot: '#a07818', glow: 'rgba(160,120,24,0.35)' },
+      { lat: 48.8566, lng:  2.3522, dot: '#6b8dd6', glow: 'rgba(107,141,214,0.35)' },
+      { lat: 51.5074, lng: -0.1278, dot: '#6b8dd6', glow: 'rgba(107,141,214,0.35)' },
+      { lat: 51.48,   lng: -0.05,   dot: 'rgba(201,169,110,0.5)', glow: 'rgba(201,169,110,0.2)' },
+    ];
+    const ARCS = [[0,1],[1,2],[2,3]];
+
+    let rot = 0;
+
+    function toXYZ(lat: number, lng: number): [number,number,number] {
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = lng * Math.PI / 180;
+      return [Math.sin(phi)*Math.cos(theta), Math.cos(phi), Math.sin(phi)*Math.sin(theta)];
+    }
+
+    function project(lat: number, lng: number) {
+      const [bx, by, bz] = toXYZ(lat, lng);
+      const r = rot * Math.PI / 180;
+      return {
+        x: cx + R * (bx*Math.cos(r) - bz*Math.sin(r)),
+        y: cy - R * by,
+        z: bx*Math.sin(r) + bz*Math.cos(r),
+      };
+    }
+
+    function drawGraticule() {
+      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = 'rgba(201,169,110,0.13)';
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath(); let go = false;
+        for (let lng = -180; lng <= 180; lng += 3) {
+          const p = project(lat, lng);
+          if (p.z < 0) { go = false; continue; }
+          go ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); go = true;
+        }
+        ctx.stroke();
+      }
+      for (let lng = 0; lng < 360; lng += 30) {
+        ctx.beginPath(); let go = false;
+        for (let lat = -90; lat <= 90; lat += 3) {
+          const p = project(lat, lng);
+          if (p.z < 0) { go = false; continue; }
+          go ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); go = true;
+        }
+        ctx.stroke();
+      }
+    }
+
+    function drawArc(a: typeof NODES[0], b: typeof NODES[0]) {
+      const pA = toXYZ(a.lat, a.lng), pB = toXYZ(b.lat, b.lng);
+      const dot = pA[0]*pB[0] + pA[1]*pB[1] + pA[2]*pB[2];
+      const omega = Math.acos(Math.max(-1, Math.min(1, dot)));
+      const cosR = Math.cos(rot * Math.PI/180), sinR = Math.sin(rot * Math.PI/180);
+      ctx.beginPath(); let go = false;
+      for (let i = 0; i <= 80; i++) {
+        const t = i / 80;
+        let bx, by, bz;
+        if (Math.abs(omega) < 0.001) { [bx,by,bz] = pA; }
+        else {
+          const s = Math.sin(omega);
+          const fa = Math.sin((1-t)*omega)/s, fb = Math.sin(t*omega)/s;
+          bx = fa*pA[0]+fb*pB[0]; by = fa*pA[1]+fb*pB[1]; bz = fa*pA[2]+fb*pB[2];
+        }
+        const rx = bx*cosR - bz*sinR, ry = by, rz = bx*sinR + bz*cosR;
+        if (rz < 0) { go = false; continue; }
+        go ? ctx.lineTo(cx+rx*R, cy-ry*R) : ctx.moveTo(cx+rx*R, cy-ry*R); go = true;
+      }
+      ctx.strokeStyle = 'rgba(201,169,110,0.45)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, SIZE, SIZE);
+
+      const bg = ctx.createRadialGradient(cx-40, cy-40, 0, cx, cy, R);
+      bg.addColorStop(0, 'rgba(201,169,110,0.06)');
+      bg.addColorStop(1, 'rgba(5,7,9,0)');
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2);
+      ctx.fillStyle = bg; ctx.fill();
+
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(201,169,110,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+
+      drawGraticule();
+      ARCS.forEach(([a,b]) => drawArc(NODES[a], NODES[b]));
+
+      NODES.forEach(n => {
+        const p = project(n.lat, n.lng);
+        if (p.z < 0) return;
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 14);
+        g.addColorStop(0, n.glow); g.addColorStop(1, 'transparent');
+        ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, Math.PI*2);
+        ctx.fillStyle = g; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2);
+        ctx.fillStyle = n.dot; ctx.fill();
+      });
+
+      rot += 0.18;
+      requestAnimationFrame(frame);
+    }
+    frame();
+  })();
 </script>
 
 <style>
@@ -585,6 +711,14 @@ try {
   .detail-locked small { font-size: .72rem; color: rgba(245,239,230,.3); }
   .detail-countdown { font-size: 1.1rem; color: var(--gold); font-family: var(--font-serif); }
   .detail-countdown span { font-size: 1.3rem; font-weight: 700; }
+
+  /* Globe stage */
+  .globe-stage {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0 .5rem;
+  }
+  #globe-canvas { border-radius: 50%; display: block; }
 
   /* Prompt ticker */
   .prompt-ticker {
