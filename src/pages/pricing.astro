@@ -1,5 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const CLIENT_ID = import.meta.env.WIX_CLIENT_ID ?? 'a81fd3ba-3cdb-4ed8-bc62-5118da1e2f69';
+const SITE_ID = '9310dd23-df67-4b9d-8bc2-b4a2d743c1c8';
+const DASHBOARD_PLANS_URL = `https://manage.wix.com/dashboard/${SITE_ID}/pricing-plans`;
+
+// Fetch public pricing plans from Wix
+let wixPlans: any[] = [];
+try {
+  const tokenRes = await fetch('https://www.wixapis.com/oauth2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clientId: CLIENT_ID, grantType: 'anonymous' }),
+  });
+  const { access_token } = await tokenRes.json() as any;
+
+  const plansRes = await fetch('https://www.wixapis.com/wix-paid-plans/v2/plans/query', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${access_token}`,
+      'wix-site-id': SITE_ID,
+    },
+    body: JSON.stringify({ publicOnly: true }),
+  });
+  const plansData = await plansRes.json() as any;
+  wixPlans = plansData?.plans ?? [];
+} catch (err) {
+  // fall through to hardcoded pricing
+}
+
+const hasRealPlans = wixPlans.length > 0;
 ---
 
 <Layout title="Pricing — Aeterna" description="Premium subscription tiers and physical heirlooms for your family's digital legacy.">
@@ -25,6 +56,19 @@ import Layout from '../layouts/Layout.astro';
         <p class="body-text">Aeterna uses a hybrid model — low monthly subscriptions that compound into an 18-year legacy, culminating in premium physical heirlooms your family will cherish forever.</p>
       </div>
     </section>
+
+    <!-- Wix Plans live banner -->
+    {hasRealPlans ? (
+      <div class="wix-plans-live">
+        <span class="wix-plans-live-dot"></span>
+        <span>Live Wix Pricing Plans active — {wixPlans.length} plan{wixPlans.length !== 1 ? 's' : ''} configured</span>
+      </div>
+    ) : (
+      <div class="wix-plans-setup">
+        <span>⚙️ No Pricing Plans set up yet.</span>
+        <a href={DASHBOARD_PLANS_URL} target="_blank" rel="noopener">Create plans in Wix Dashboard →</a>
+      </div>
+    )}
 
     <!-- Toggle -->
     <div class="billing-toggle fade-in">
@@ -60,7 +104,12 @@ import Layout from '../layouts/Layout.astro';
             <li class="tier-feature-dim">✗ Multi-generational map access</li>
             <li class="tier-feature-dim">✗ Physical heirloom access</li>
           </ul>
-          <a href="/onboard?persona=origin" class="btn btn-outline tier-btn">Start Origin story →</a>
+          <a href={hasRealPlans && wixPlans[0]?.id
+              ? `https://www.wix.com/apps/checkout/${SITE_ID}?planIds=${wixPlans[0].id}`
+              : '/login'}
+             class="btn btn-outline tier-btn">
+            {hasRealPlans ? 'Subscribe — Origin →' : 'Start Origin story →'}
+          </a>
         </div>
 
         <!-- Guardian Tier (featured) -->
@@ -93,7 +142,12 @@ import Layout from '../layouts/Layout.astro';
             <li>✓ Heirloom Atlas compilation access</li>
             <li>✓ Priority customer support</li>
           </ul>
-          <a href="/onboard" class="btn btn-gold tier-btn">Begin the legacy →</a>
+          <a href={hasRealPlans && wixPlans[1]?.id
+              ? `https://www.wix.com/apps/checkout/${SITE_ID}?planIds=${wixPlans[1].id}`
+              : '/login'}
+             class="btn btn-gold tier-btn">
+            {hasRealPlans ? 'Subscribe — Guardian →' : 'Begin the legacy →'}
+          </a>
         </div>
 
         <!-- Historian Tier -->
@@ -120,7 +174,12 @@ import Layout from '../layouts/Layout.astro';
             <li class="tier-feature-dim">✗ 18-year vault (add-on available)</li>
             <li class="tier-feature-dim">✗ Physical heirlooms (available à la carte)</li>
           </ul>
-          <a href="/onboard?persona=historian" class="btn btn-outline tier-btn">Begin Historian story →</a>
+          <a href={hasRealPlans && wixPlans[2]?.id
+              ? `https://www.wix.com/apps/checkout/${SITE_ID}?planIds=${wixPlans[2].id}`
+              : '/login'}
+             class="btn btn-outline tier-btn">
+            {hasRealPlans ? 'Subscribe — Historian →' : 'Begin Historian story →'}
+          </a>
         </div>
 
       </div>
@@ -253,6 +312,22 @@ import Layout from '../layouts/Layout.astro';
   .pricing-page { padding-top: 5rem; }
 
   .pricing-hero { padding: 5rem 2.5rem 2rem; text-align: center; max-width: 800px; margin: 0 auto; }
+  .wix-plans-live {
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+    background: rgba(201,169,110,.06); border: 1px solid rgba(201,169,110,.2);
+    border-radius: 999px; padding: .5rem 1.25rem; margin: 0 auto 1.5rem;
+    font-size: .8rem; color: var(--gold); width: fit-content;
+  }
+  .wix-plans-live-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; flex-shrink: 0; animation: pulse-dot 2s infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .wix-plans-setup {
+    display: flex; align-items: center; justify-content: center; gap: .75rem;
+    background: rgba(255,200,100,.04); border: 1px solid rgba(255,200,100,.15);
+    border-radius: 8px; padding: .6rem 1.25rem; margin: 0 auto 1.5rem;
+    font-size: .8rem; color: rgba(245,239,230,.4); width: fit-content;
+  }
+  .wix-plans-setup a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  .wix-plans-setup a:hover { text-decoration: underline; }
 
   /* Toggle */
   .billing-toggle { display: flex; justify-content: center; gap: 0; margin: 0 auto 3rem; width: fit-content; background: var(--deep-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; padding: .25rem; }

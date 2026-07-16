@@ -1,0 +1,38 @@
+---
+import { createClient, OAuthStrategy } from '@wix/sdk';
+
+const code = Astro.url.searchParams.get('code') ?? '';
+const state = Astro.url.searchParams.get('state') ?? '';
+
+const storedRaw = Astro.cookies.get('wix_oauth_data')?.value;
+if (!storedRaw || !code) {
+  return Astro.redirect('/');
+}
+
+const oAuthData = JSON.parse(storedRaw);
+const CLIENT_ID = import.meta.env.WIX_CLIENT_ID ?? 'a81fd3ba-3cdb-4ed8-bc62-5118da1e2f69';
+
+try {
+  const wixClient = createClient({
+    auth: OAuthStrategy({ clientId: CLIENT_ID }),
+  });
+
+  const memberTokens = await wixClient.auth.getMemberTokens(code, state, oAuthData);
+
+  // Store access + refresh tokens as httpOnly cookies
+  const at = (memberTokens.accessToken as any)?.value ?? memberTokens.accessToken ?? '';
+  const rt = (memberTokens.refreshToken as any)?.value ?? memberTokens.refreshToken ?? '';
+
+  if (at) Astro.cookies.set('_wixAT', at, { httpOnly: true, maxAge: 3600, path: '/', sameSite: 'lax' });
+  if (rt) Astro.cookies.set('_wixRT', rt, { httpOnly: true, maxAge: 86400 * 30, path: '/', sameSite: 'lax' });
+
+  // Store email for display (not sensitive)
+  const payload = JSON.parse(atob(at.split('.')[1]));
+  if (payload?.email) Astro.cookies.set('_wixEmail', payload.email, { maxAge: 86400 * 30, path: '/' });
+} catch (err) {
+  console.warn('[auth/callback] token exchange failed:', err);
+}
+
+Astro.cookies.delete('wix_oauth_data', { path: '/' });
+return Astro.redirect('/');
+---

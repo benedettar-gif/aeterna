@@ -1,6 +1,58 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const SITE_ID = import.meta.env.WIX_SITE_ID ?? '9310dd23-df67-4b9d-8bc2-b4a2d743c1c8';
+const CLIENT_ID = import.meta.env.WIX_CLIENT_ID ?? 'a81fd3ba-3cdb-4ed8-bc62-5118da1e2f69';
+
+let liveNodes: any[] = [];
+try {
+  // Get anonymous visitor token (works for ANYONE-readable collections)
+  const tokenRes = await fetch('https://www.wixapis.com/oauth2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clientId: CLIENT_ID, grantType: 'anonymous' }),
+  });
+  const { access_token } = await tokenRes.json() as any;
+
+  // Query FamilyNodes collection
+  const queryRes = await fetch('https://www.wixapis.com/wix-data/v2/items/query', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${access_token}`,
+      'wix-site-id': SITE_ID,
+    },
+    body: JSON.stringify({ dataCollectionId: 'FamilyNodes', query: { paging: { limit: 100 } } }),
+  });
+  const { dataItems } = await queryRes.json() as any;
+
+  liveNodes = (dataItems ?? []).map((item: any) => {
+    const d = item.data ?? {};
+    return {
+      id: item.id ?? '',
+      lat: Number(d.lat) || 0,
+      lng: Number(d.lng) || 0,
+      label: String(d.label ?? ''),
+      year: Number(d.year) || 0,
+      persona: String(d.persona ?? 'historian'),
+      type: String(d.nodeType ?? 'milestone'),
+      title: String(d.title ?? ''),
+      description: String(d.description ?? ''),
+      media: d.mediaTypes ? String(d.mediaTypes).split(',').filter(Boolean) : [],
+      color: String(d.color ?? '#c9a96e'),
+      size: d.locked ? 18 : 12,
+      locked: Boolean(d.locked),
+    };
+  });
+} catch (err) {
+  console.warn('[map] Wix Data SSR query failed, using fallback:', err);
+}
 ---
+
+<!-- Inject server-fetched nodes before client scripts run -->
+<script is:inline define:vars={{ liveNodes }}>
+  window.__AETERNA_NODES = liveNodes;
+</script>
 
 <Layout title="Heritage Map — Aeterna" description="Your family's interactive multi-generational globe. Click a country to explore the memories pinned there.">
   <div id="map-root">
@@ -52,8 +104,8 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <script>
-  // Sample family data — in production this comes from Wix Data API
-  const FAMILY_NODES = [
+  // Fallback nodes used when Wix Data query fails (e.g. cold SSR error or local dev without creds)
+  const FALLBACK_NODES = [
     {
       id: 'madrid-1952',
       lat: 40.4168, lng: -3.7038,
@@ -121,6 +173,9 @@ import Layout from '../layouts/Layout.astro';
       locked: true,
     },
   ];
+
+  const serverNodes: any[] = (window as any).__AETERNA_NODES ?? [];
+  const FAMILY_NODES = serverNodes.length > 0 ? serverNodes : FALLBACK_NODES;
 
   const PROMPTS = [
     '"Week 20: What did it feel like hearing the heartbeat today?"',

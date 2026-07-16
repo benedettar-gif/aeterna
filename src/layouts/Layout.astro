@@ -9,6 +9,9 @@ const {
   description = 'Aeterna is a premium life-mapping and digital inheritance platform for families, expecting parents, and pet owners.',
   persona = 'default',
 } = Astro.props;
+
+const memberEmail = Astro.cookies.get('_wixEmail')?.value ?? null;
+const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
 ---
 
 <!doctype html>
@@ -28,6 +31,16 @@ const {
   </head>
   <body>
     <slot />
+    <!-- Global auth pill — fixed top-right, overlays every page -->
+    <div class="auth-pill">
+      {isLoggedIn
+        ? <>
+            <span class="auth-email">{memberEmail ?? 'Member'}</span>
+            <a href="/logout" class="auth-btn auth-btn-out">Sign out</a>
+          </>
+        : <a href="/login" class="auth-btn auth-btn-in">Sign in</a>
+      }
+    </div>
   </body>
 </html>
 
@@ -181,4 +194,48 @@ const {
     opacity: 1;
     transform: none;
   }
+
+  /* Auth pill — sits in top-right corner on every page */
+  .auth-pill {
+    position: fixed;
+    top: 1rem;
+    right: 1.25rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(13,17,23,.85);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .35rem .35rem .35rem .85rem;
+    backdrop-filter: blur(10px);
+  }
+  .auth-email {
+    font-size: .72rem;
+    color: rgba(245,239,230,.5);
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .auth-btn {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all .2s;
+    font-family: var(--font-sans);
+  }
+  .auth-btn-in {
+    background: var(--gold);
+    color: var(--deep);
+  }
+  .auth-btn-in:hover { background: var(--gold-light); }
+  .auth-btn-out {
+    background: rgba(201,169,110,.1);
+    color: var(--gold);
+    border: 1px solid var(--border);
+  }
+  .auth-btn-out:hover { background: rgba(201,169,110,.2); }
 </style>

@@ -1,0 +1,7 @@
+---
+// Clear member tokens
+Astro.cookies.delete('_wixAT', { path: '/' });
+Astro.cookies.delete('_wixRT', { path: '/' });
+Astro.cookies.delete('_wixEmail', { path: '/' });
+return Astro.redirect('/');
+---

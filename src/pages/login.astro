@@ -1,0 +1,23 @@
+---
+import { createClient, OAuthStrategy } from '@wix/sdk';
+
+const CLIENT_ID = import.meta.env.WIX_CLIENT_ID ?? 'a81fd3ba-3cdb-4ed8-bc62-5118da1e2f69';
+const redirectUri = `${Astro.url.origin}/auth/callback`;
+
+const wixClient = createClient({
+  auth: OAuthStrategy({ clientId: CLIENT_ID }),
+});
+
+const oAuthData = wixClient.auth.generateOAuthData(redirectUri);
+const { authUrl } = await wixClient.auth.getAuthUrl(oAuthData);
+
+// Store OAuth state so the callback can verify it
+Astro.cookies.set('wix_oauth_data', JSON.stringify(oAuthData), {
+  httpOnly: true,
+  maxAge: 600,
+  path: '/',
+  sameSite: 'lax',
+});
+
+return Astro.redirect(authUrl);
+---
