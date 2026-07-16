@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const SITE_ID = import.meta.env.WIX_SITE_ID ?? '9310dd23-df67-4b9d-8bc2-b4a2d743c1c8';
 const CLIENT_ID = import.meta.env.WIX_CLIENT_ID ?? 'a81fd3ba-3cdb-4ed8-bc62-5118da1e2f69';
+const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
 
 let liveNodes: any[] = [];
 try {
@@ -49,9 +50,10 @@ try {
 }
 ---
 
-<!-- Inject server-fetched nodes before client scripts run -->
-<script is:inline define:vars={{ liveNodes }}>
+<!-- Inject server-fetched nodes and auth state before client scripts run -->
+<script is:inline define:vars={{ liveNodes, isLoggedIn: Boolean(Astro.cookies.get('_wixAT')?.value) }}>
   window.__AETERNA_NODES = liveNodes;
+  window.__AETERNA_LOGGED_IN = isLoggedIn;
 </script>
 
 <Layout title="Heritage Map — Aeterna" description="Your family's interactive multi-generational globe. Click a country to explore the memories pinned there.">
@@ -63,7 +65,9 @@ try {
         <li><a href="/vault">The Vault</a></li>
         <li><a href="/pricing">Pricing</a></li>
       </ul>
-      <a href="/onboard" class="nav-cta">+ Add memory</a>
+      <!-- Mobile sidebar toggle -->
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle memories list">☰</button>
+      <a href="/pricing" class="nav-cta" style="display:none" id="nav-cta-desktop">+ Add memory</a>
     </nav>
 
     <div class="map-layout">
@@ -72,10 +76,11 @@ try {
         <div class="sidebar-header">
           <h2>Family Heritage Map</h2>
           <p>Click any node to explore memories</p>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">✕</button>
         </div>
 
         <div class="sidebar-search">
-          <input type="text" placeholder="Search locations…" class="search-input" />
+          <input type="text" placeholder="Search locations…" class="search-input" id="search-input" />
         </div>
 
         <div class="sidebar-nodes" id="sidebar-nodes">
@@ -84,6 +89,11 @@ try {
 
         <div class="sidebar-detail" id="sidebar-detail" style="display:none">
           <!-- populated when node selected -->
+        </div>
+
+        <!-- Add memory CTA at bottom of sidebar -->
+        <div class="sidebar-add" id="sidebar-add" style="display:none">
+          <button class="sidebar-add-btn" id="open-add-modal">+ Add a memory</button>
         </div>
       </aside>
 
@@ -100,11 +110,100 @@ try {
         </div>
       </div>
     </div>
+
+    <!-- Floating add button lives outside globe-wrap so globe.gl doesn't remove it -->
+    <button class="globe-add-btn" id="globe-add-btn" style="display:none" aria-label="Add memory">
+      <span>+</span>
+    </button>
+  </div>
+
+  <!-- Add Memory Modal -->
+  <div class="add-modal-overlay" id="add-modal" style="display:none" role="dialog" aria-modal="true" aria-label="Add a memory">
+    <div class="add-modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Add a Memory</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <form id="add-memory-form" class="modal-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-title">Memory title <span class="req">*</span></label>
+            <input type="text" id="f-title" name="title" placeholder="Parents meet at the Sorbonne" required />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="f-location">Location search</label>
+            <div class="location-wrap">
+              <input type="text" id="f-location" placeholder="Paris, France" />
+              <button type="button" class="location-search-btn" id="location-search-btn">Search</button>
+            </div>
+            <div class="location-results" id="location-results"></div>
+          </div>
+          <div class="form-group">
+            <label for="f-label">Location label <span class="req">*</span></label>
+            <input type="text" id="f-label" name="label" placeholder="Paris, France" required />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="f-lat">Latitude <span class="req">*</span></label>
+            <input type="number" id="f-lat" name="lat" step="any" placeholder="48.8566" required />
+          </div>
+          <div class="form-group">
+            <label for="f-lng">Longitude <span class="req">*</span></label>
+            <input type="number" id="f-lng" name="lng" step="any" placeholder="2.3522" required />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="f-year">Year <span class="req">*</span></label>
+            <input type="number" id="f-year" name="year" min="1800" max="2100" placeholder="1994" required />
+          </div>
+          <div class="form-group">
+            <label for="f-persona">Story type</label>
+            <select id="f-persona" name="persona">
+              <option value="historian">Family History</option>
+              <option value="origin">Expecting Parent</option>
+              <option value="companion">Pet Memory</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-nodeType">Node type</label>
+            <select id="f-nodeType" name="nodeType">
+              <option value="milestone">Milestone</option>
+              <option value="ancestor">Ancestor</option>
+              <option value="family">Family</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-description">Description</label>
+            <textarea id="f-description" name="description" rows="3" placeholder="What happened here? What does this place mean to your family?"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-error" id="modal-error" style="display:none"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" id="modal-cancel">Cancel</button>
+          <button type="submit" class="modal-submit" id="modal-submit">Save Memory</button>
+        </div>
+      </form>
+    </div>
   </div>
 </Layout>
 
 <script>
-  // Fallback nodes used when Wix Data query fails (e.g. cold SSR error or local dev without creds)
   const FALLBACK_NODES = [
     {
       id: 'madrid-1952',
@@ -175,7 +274,8 @@ try {
   ];
 
   const serverNodes: any[] = (window as any).__AETERNA_NODES ?? [];
-  const FAMILY_NODES = serverNodes.length > 0 ? serverNodes : FALLBACK_NODES;
+  let FAMILY_NODES: typeof FALLBACK_NODES = serverNodes.length > 0 ? serverNodes : FALLBACK_NODES;
+  const isLoggedIn: boolean = (window as any).__AETERNA_LOGGED_IN ?? false;
 
   const PROMPTS = [
     '"Week 20: What did it feel like hearing the heartbeat today?"',
@@ -352,6 +452,145 @@ try {
     });
   }
 
+  // Show add-memory UI for logged-in users
+  if (isLoggedIn) {
+    const addBtn = document.getElementById('globe-add-btn');
+    const sidebarAdd = document.getElementById('sidebar-add');
+    if (addBtn) addBtn.style.display = 'flex';
+    if (sidebarAdd) sidebarAdd.style.display = 'block';
+  }
+
+  // ---- Mobile sidebar toggle ----
+  const sidebar = document.getElementById('map-sidebar')!;
+  document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+    sidebar.classList.toggle('sidebar-open');
+  });
+  document.getElementById('sidebar-close')?.addEventListener('click', () => {
+    sidebar.classList.remove('sidebar-open');
+  });
+
+  // ---- Search filter ----
+  document.getElementById('search-input')?.addEventListener('input', (e) => {
+    const q = (e.target as HTMLInputElement).value.toLowerCase();
+    const items = document.querySelectorAll('#sidebar-nodes .node-item');
+    items.forEach((el) => {
+      const text = el.textContent?.toLowerCase() ?? '';
+      (el as HTMLElement).style.display = text.includes(q) ? '' : 'none';
+    });
+  });
+
+  // ---- Add Memory Modal ----
+  function openAddModal() {
+    const modal = document.getElementById('add-modal')!;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAddModal() {
+    const modal = document.getElementById('add-modal')!;
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    (document.getElementById('modal-error') as HTMLElement).style.display = 'none';
+    (document.getElementById('add-memory-form') as HTMLFormElement).reset();
+    (document.getElementById('location-results') as HTMLElement).innerHTML = '';
+  }
+
+  document.getElementById('open-add-modal')?.addEventListener('click', openAddModal);
+  document.getElementById('globe-add-btn')?.addEventListener('click', openAddModal);
+  document.getElementById('modal-close')?.addEventListener('click', closeAddModal);
+  document.getElementById('modal-cancel')?.addEventListener('click', closeAddModal);
+  document.getElementById('add-modal')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeAddModal();
+  });
+
+  // Nominatim geocoding for location search
+  document.getElementById('location-search-btn')?.addEventListener('click', async () => {
+    const q = (document.getElementById('f-location') as HTMLInputElement).value.trim();
+    if (!q) return;
+    const btn = document.getElementById('location-search-btn') as HTMLButtonElement;
+    btn.textContent = '…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=5`, {
+        headers: { 'Accept-Language': 'en' },
+      });
+      const results: any[] = await res.json();
+      const container = document.getElementById('location-results')!;
+      if (results.length === 0) {
+        container.innerHTML = '<p class="loc-none">No results found.</p>';
+      } else {
+        container.innerHTML = results.map((r, i) =>
+          `<button type="button" class="loc-result" data-lat="${r.lat}" data-lng="${r.lon}" data-name="${r.display_name.split(',').slice(0,2).join(',').trim()}">${r.display_name.slice(0, 60)}${r.display_name.length > 60 ? '…' : ''}</button>`
+        ).join('');
+        container.querySelectorAll('.loc-result').forEach((el) => {
+          el.addEventListener('click', () => {
+            const lat = (el as HTMLElement).dataset.lat ?? '';
+            const lng = (el as HTMLElement).dataset.lng ?? '';
+            const name = (el as HTMLElement).dataset.name ?? '';
+            (document.getElementById('f-lat') as HTMLInputElement).value = lat;
+            (document.getElementById('f-lng') as HTMLInputElement).value = lng;
+            if (!(document.getElementById('f-label') as HTMLInputElement).value) {
+              (document.getElementById('f-label') as HTMLInputElement).value = name;
+            }
+            container.innerHTML = `<p class="loc-selected">✓ ${name}</p>`;
+          });
+        });
+      }
+    } catch {
+      (document.getElementById('location-results') as HTMLElement).innerHTML = '<p class="loc-none">Search failed — enter coordinates manually.</p>';
+    } finally {
+      btn.textContent = 'Search';
+      btn.disabled = false;
+    }
+  });
+
+  // Form submit → POST /api/nodes → refresh nodes
+  document.getElementById('add-memory-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const submitBtn = document.getElementById('modal-submit') as HTMLButtonElement;
+    const errorEl = document.getElementById('modal-error') as HTMLElement;
+    errorEl.style.display = 'none';
+    submitBtn.textContent = 'Saving…';
+    submitBtn.disabled = true;
+
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      const res = await fetch('/api/nodes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json() as any;
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error ?? 'Failed to save');
+      }
+      // Add the new node locally and refresh
+      const persona = String(data.persona ?? 'historian');
+      const nodeType = String(data.nodeType ?? 'milestone');
+      const color = persona === 'historian' ? '#c9a96e' : persona === 'companion' ? '#8b6914' : '#6b8dd6';
+      const newNode: any = {
+        id: json.id || `local-${Date.now()}`,
+        lat: Number(data.lat), lng: Number(data.lng),
+        label: String(data.label), year: Number(data.year),
+        title: String(data.title), description: String(data.description ?? ''),
+        persona, type: nodeType, media: [], color, size: 12, locked: false,
+      };
+      FAMILY_NODES = [...FAMILY_NODES, newNode];
+      renderSidebarNodes();
+      if (globeInstance) {
+        globeInstance.pointsData(FAMILY_NODES);
+        globeInstance.pointOfView({ lat: newNode.lat, lng: newNode.lng, altitude: 1.8 }, 800);
+      }
+      closeAddModal();
+    } catch (err: any) {
+      errorEl.textContent = err.message ?? 'Something went wrong. Try again.';
+      errorEl.style.display = 'block';
+    } finally {
+      submitBtn.textContent = 'Save Memory';
+      submitBtn.disabled = false;
+    }
+  });
+
   renderSidebarNodes();
   initGlobe().catch(err => {
     // Fallback if globe fails to load
@@ -456,8 +695,232 @@ try {
   .ticker-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); white-space: nowrap; }
   .ticker-text { font-size: .875rem; color: rgba(245,239,230,.65); font-style: italic; transition: opacity .4s; }
 
+  /* Floating add button — fixed so globe.gl can't remove it */
+  .globe-add-btn {
+    position: fixed;
+    bottom: 5.5rem;
+    right: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(201,169,110,0.4);
+    transition: all .2s;
+    z-index: 10;
+  }
+  .globe-add-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(201,169,110,0.5); }
+
+  /* Sidebar add footer */
+  .sidebar-add { padding: 1rem 1.25rem; border-top: 1px solid var(--border); }
+  .sidebar-add-btn {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: .7rem;
+    border-radius: var(--radius);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .2s;
+  }
+  .sidebar-add-btn:hover { background: rgba(201,169,110,.08); }
+
+  /* Mobile sidebar toggle */
+  .sidebar-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--parchment);
+    padding: .35rem .6rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .sidebar-close {
+    display: none;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: rgba(245,239,230,.5);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* Add Memory Modal */
+  .add-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .add-modal-panel {
+    background: var(--deep-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.75rem;
+    box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  }
+  .add-modal-panel::-webkit-scrollbar { width: 4px; }
+  .add-modal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .modal-header h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--ivory);
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: rgba(245,239,230,.4);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color .2s;
+    padding: .25rem;
+  }
+  .modal-close:hover { color: var(--parchment); }
+  .modal-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: flex; flex-direction: column; gap: .5rem; }
+  .form-row.two-col { flex-direction: row; gap: 1rem; }
+  .form-row.two-col .form-group { flex: 1; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group label { font-size: .75rem; font-weight: 600; color: rgba(245,239,230,.55); text-transform: uppercase; letter-spacing: .06em; }
+  .req { color: var(--gold); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .65rem .85rem;
+    font-size: .875rem;
+    color: var(--parchment);
+    font-family: var(--font-sans);
+    outline: none;
+    width: 100%;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-group select { appearance: none; cursor: pointer; }
+  .location-wrap { display: flex; gap: .5rem; }
+  .location-wrap input { flex: 1; }
+  .location-search-btn {
+    background: rgba(201,169,110,.15);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: .65rem 1rem;
+    border-radius: var(--radius);
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .location-search-btn:hover { background: rgba(201,169,110,.25); }
+  .location-results { display: flex; flex-direction: column; gap: .3rem; margin-top: .35rem; }
+  .loc-result {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    color: rgba(245,239,230,.7);
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    font-size: .78rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .2s;
+  }
+  .loc-result:hover { border-color: var(--gold); color: var(--parchment); }
+  .loc-none, .loc-selected { font-size: .75rem; color: rgba(245,239,230,.4); padding: .25rem 0; }
+  .loc-selected { color: var(--gold); }
+  .modal-error {
+    background: rgba(220,50,50,.08);
+    border: 1px solid rgba(220,50,50,.3);
+    color: #f87171;
+    padding: .65rem .85rem;
+    border-radius: var(--radius);
+    font-size: .8rem;
+    line-height: 1.5;
+  }
+  .modal-actions { display: flex; gap: .75rem; justify-content: flex-end; margin-top: .5rem; }
+  .modal-cancel {
+    background: none;
+    border: 1px solid var(--border);
+    color: rgba(245,239,230,.5);
+    padding: .65rem 1.25rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .2s;
+  }
+  .modal-cancel:hover { color: var(--parchment); border-color: rgba(201,169,110,.3); }
+  .modal-submit {
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    padding: .65rem 1.5rem;
+    border-radius: 999px;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .2s;
+  }
+  .modal-submit:hover { background: var(--gold-light); }
+  .modal-submit:disabled { opacity: .6; cursor: not-allowed; }
+
   @media (max-width: 768px) {
-    .map-layout { grid-template-columns: 1fr; }
-    .map-sidebar { display: none; }
+    .map-layout { grid-template-columns: 1fr; position: relative; }
+
+    .map-sidebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, 85vw);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform .3s ease;
+      padding-top: 4rem;
+    }
+    .map-sidebar.sidebar-open { transform: translateX(0); }
+
+    .sidebar-toggle { display: block; }
+    .sidebar-close { display: block; }
+
+    .globe-wrap { height: 100%; }
+
+    .form-row.two-col { flex-direction: column; }
+
+    .add-modal-panel { padding: 1.25rem; }
   }
 </style>

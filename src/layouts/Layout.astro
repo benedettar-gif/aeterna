@@ -2,14 +2,17 @@
 export interface Props {
   title?: string;
   description?: string;
+  image?: string;
   persona?: 'origin' | 'companion' | 'historian' | 'default';
 }
 const {
   title = 'Aeterna — Trace your journey. Preserve your legacy.',
   description = 'Aeterna is a premium life-mapping and digital inheritance platform for families, expecting parents, and pet owners.',
+  image = 'https://aeterna-1503d18e-benedettar3.wix-site-host.com/og-image.png',
   persona = 'default',
 } = Astro.props;
 
+const canonicalUrl = Astro.url.href;
 const memberEmail = Astro.cookies.get('_wixEmail')?.value ?? null;
 const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
 ---
@@ -22,6 +25,22 @@ const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
     <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content="Aeterna" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,6 +50,7 @@ const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
   </head>
   <body>
     <slot />
+
     <!-- Global auth pill — fixed top-right, overlays every page -->
     <div class="auth-pill">
       {isLoggedIn
@@ -41,6 +61,34 @@ const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
         : <a href="/login" class="auth-btn auth-btn-in">Sign in</a>
       }
     </div>
+
+    <!-- Cookie consent banner -->
+    <div class="cookie-banner" id="cookie-banner">
+      <p class="cookie-text">
+        We use cookies for authentication and to remember your preferences.
+        <a href="/privacy" class="cookie-link">Learn more</a>
+      </p>
+      <div class="cookie-actions">
+        <button class="cookie-btn cookie-decline" onclick="dismissCookies('declined')">Decline non-essential</button>
+        <button class="cookie-btn cookie-accept" onclick="dismissCookies('accepted')">Accept</button>
+      </div>
+    </div>
+
+    <script is:inline>
+      // Show consent banner only if not already answered
+      (function() {
+        var consent = document.cookie.split(';').find(function(c) { return c.trim().startsWith('_cookieConsent='); });
+        if (consent) {
+          var b = document.getElementById('cookie-banner');
+          if (b) b.style.display = 'none';
+        }
+      })();
+      function dismissCookies(choice) {
+        document.cookie = '_cookieConsent=' + choice + '; max-age=' + (365*24*3600) + '; path=/; SameSite=Lax';
+        var b = document.getElementById('cookie-banner');
+        if (b) { b.style.opacity = '0'; setTimeout(function() { b.style.display = 'none'; }, 300); }
+      }
+    </script>
   </body>
 </html>
 
@@ -144,6 +192,11 @@ const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
   }
   .nav-cta:hover { background: var(--gold-light); }
 
+  @media (max-width: 640px) {
+    .nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+  }
+
   /* Buttons */
   .btn {
     display: inline-flex;
@@ -174,6 +227,11 @@ const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
   /* Section helpers */
   .section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
   .section-full { padding: 6rem 2.5rem; }
+
+  @media (max-width: 640px) {
+    .section { padding: 4rem 1.25rem; }
+    .section-full { padding: 4rem 1.25rem; }
+  }
 
   /* Gold divider */
   .divider {
@@ -238,4 +296,52 @@ const isLoggedIn = Boolean(Astro.cookies.get('_wixAT')?.value);
     border: 1px solid var(--border);
   }
   .auth-btn-out:hover { background: rgba(201,169,110,.2); }
+
+  /* Cookie consent banner */
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    background: rgba(22,27,34,0.97);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    transition: opacity .3s;
+  }
+  .cookie-text {
+    font-size: .8rem;
+    color: rgba(245,239,230,.55);
+    line-height: 1.5;
+  }
+  .cookie-link { color: var(--gold); text-decoration: underline; }
+  .cookie-actions { display: flex; gap: .75rem; flex-shrink: 0; }
+  .cookie-btn {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .4rem 1rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .2s;
+  }
+  .cookie-accept { background: var(--gold); color: var(--deep); }
+  .cookie-accept:hover { background: var(--gold-light); }
+  .cookie-decline { background: transparent; color: rgba(245,239,230,.5); border: 1px solid var(--border); }
+  .cookie-decline:hover { color: var(--parchment); border-color: rgba(201,169,110,.4); }
+
+  @media (max-width: 640px) {
+    .cookie-banner { padding: 1rem 1.25rem; }
+    .cookie-actions { width: 100%; }
+    .cookie-btn { flex: 1; text-align: center; }
+    .auth-pill { top: .75rem; right: .75rem; }
+    .auth-email { max-width: 90px; }
+  }
 </style>
