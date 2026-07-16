@@ -34,38 +34,22 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Content -->
     <div class="hero-content" id="hero-content">
-      <div class="hero-badge">
+      <div class="hero-badge hero-enter-1">
         <span class="badge-dot"></span>
         <span>Premium Heritage Platform</span>
       </div>
-      <h1 class="hero-headline">
+      <h1 class="hero-headline hero-enter-2">
         <span class="hero-line-1">Trace your journey.</span><br />
         <em id="typewriter" class="hero-line-2"></em>
       </h1>
-      <p class="hero-sub">
+      <p class="hero-sub hero-enter-3">
         Most families lose 80% of their history within two generations. Aeterna pins every migration, milestone, and memory to a living 3D globe — then seals it in a time-locked vault for the people who need it most.
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions hero-enter-4">
         <a href="/map" class="btn btn-gold">Begin your story</a>
         <a href="/map" class="btn btn-outline btn-play">
           <span class="play-icon">▶</span> See the heritage map
         </a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-n" data-target="18">0</span>
-          <span class="stat-l">Years sealed in encrypted vaults</span>
-        </div>
-        <div class="stat-sep"></div>
-        <div class="stat">
-          <span class="stat-n" data-target="3">0</span>
-          <span class="stat-l">Generations mapped together</span>
-        </div>
-        <div class="stat-sep"></div>
-        <div class="stat">
-          <span class="stat-n">∞</span>
-          <span class="stat-l">Stories. One unbroken lineage.</span>
-        </div>
       </div>
     </div>
 
@@ -81,149 +65,160 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <!-- TRUST BAR -->
-  <div class="trust-bar">
-    <div class="trust-inner">
-      <div class="trust-item"><span class="trust-n">1,200+</span><span class="trust-l">Families building legacies</span></div>
-      <div class="trust-sep"></div>
-      <div class="trust-item"><span class="trust-n">4.9</span><span class="trust-l">★★★★★ Average rating</span></div>
-      <div class="trust-sep"></div>
-      <div class="trust-item"><span class="trust-n">18yr</span><span class="trust-l">End-to-end encrypted vaults</span></div>
-      <div class="trust-sep"></div>
-      <div class="trust-item"><span class="trust-n">SOC 2</span><span class="trust-l">Type II certified security</span></div>
+  <!-- STATEMENT -->
+  <div class="statement-section">
+    <div class="statement-inner">
+      <div class="statement-line fade-in"></div>
+      <div class="statement-body fade-in">
+        <p class="statement-eyebrow">The problem</p>
+        <h2 class="statement-headline">Most of what your<br/>grandparents knew<br/>died with them.</h2>
+        <p class="statement-detail">The migration routes. The recipes. The names behind the photographs. All of it fades within two generations of not writing it down.</p>
+      </div>
     </div>
-  </div>
-
-  <!-- MARQUEE -->
-  <div class="marquee-wrap">
-    <div class="marquee">
-      <span>Heritage Maps ✦</span>
-      <span>Time-Locked Vaults ✦</span>
-      <span>AI Memory Prompts ✦</span>
-      <span>Physical Heirlooms ✦</span>
-      <span>Pet Lineage Trees ✦</span>
-      <span>Ancestral Origins ✦</span>
-      <span>Heritage Maps ✦</span>
-      <span>Time-Locked Vaults ✦</span>
-      <span>AI Memory Prompts ✦</span>
-      <span>Physical Heirlooms ✦</span>
-    </div>
-    <div class="marquee marquee-reverse">
-      <span>Audio Memories ✦</span>
-      <span>Migration Maps ✦</span>
-      <span>Museum-Quality Books ✦</span>
-      <span>NFC Heirloom Keys ✦</span>
-      <span>Biokit Preservation ✦</span>
-      <span>Smart Countdown Locks ✦</span>
-      <span>Audio Memories ✦</span>
-      <span>Migration Maps ✦</span>
-      <span>Museum-Quality Books ✦</span>
-      <span>NFC Heirloom Keys ✦</span>
+    <div class="statement-tags fade-in">
+      <span>Heritage Maps</span>
+      <span>Time-Locked Vaults</span>
+      <span>AI Memory Prompts</span>
+      <span>Oral History Recording</span>
+      <span>Migration Mapping</span>
     </div>
   </div>
 
   <!-- PERSONAS -->
-  <section id="personas" class="section">
-    <div class="text-center fade-in">
-      <p class="label">Who Aeterna is for</p>
-      <h2 class="heading">Your story.<br/><em>Your experience.</em></h2>
-      <div class="divider"></div>
-      <p class="body-text">Most memory apps are built for everyone, which means they're built for no one. When you join Aeterna, you choose your role — and the entire experience rebuilds itself around your life, your timeline, and what matters most to you.</p>
-    </div>
-
-    <div class="personas-grid">
-      <a href="/map?persona=origin" class="persona-card persona-origin fade-in">
-        <div class="persona-glow persona-glow-origin"></div>
-        <div class="persona-icon">🌱</div>
-        <div class="persona-tag">The Origin</div>
-        <h3>Expecting Parents</h3>
-        <p>Document the 9-month pregnancy timeline, medical milestones, and the indescribable feeling of waiting for your child's arrival. Lock it away for them to discover at 18.</p>
-        <div class="persona-features">
-          <span>Ultrasound uploads</span>
-          <span>Week-by-week prompts</span>
-          <span>18-year vault</span>
+  <section id="personas">
+    <a href="/map?persona=origin" class="persona-panel fade-in">
+      <div class="persona-panel-bg persona-bg-origin"></div>
+      <div class="persona-panel-content">
+        <div class="persona-panel-visual">
+          <div class="persona-panel-icon">🌱</div>
+          <p class="persona-panel-num">01</p>
         </div>
-        <div class="persona-cta">Begin Origin story →</div>
-        <div class="persona-price">From $9.99/month</div>
-      </a>
-
-      <a href="/map?persona=companion" class="persona-card persona-companion fade-in">
-        <div class="persona-glow persona-glow-companion"></div>
-        <div class="persona-icon">🐾</div>
-        <div class="persona-tag">The Companion</div>
-        <h3>Pet Owners</h3>
-        <p>Integrate your beloved pets as permanent branches of your family lineage. Map their journeys, their impact on your most important life chapters, their place in the story.</p>
-        <div class="persona-features">
-          <span>Animated paw-trails</span>
-          <span>Pet timeline nodes</span>
-          <span>Family lineage tree</span>
+        <div class="persona-panel-text">
+          <p class="persona-panel-tag">The Origin · Expecting Parents</p>
+          <h3 class="persona-panel-h">Document the first chapter<br/>of a new life.</h3>
+          <p class="persona-panel-desc">Nine months of milestones, heartbeats, and indescribable moments — pinned to a globe and locked in a vault for your child to open at 18.</p>
+          <div class="persona-panel-chips">
+            <span>Ultrasound uploads</span>
+            <span>Week-by-week prompts</span>
+            <span>18-year vault</span>
+          </div>
+          <div class="persona-panel-footer">
+            <span class="persona-panel-cta">Begin Origin story →</span>
+            <span class="persona-panel-price">From $9.99/month</span>
+          </div>
         </div>
-        <div class="persona-cta">Begin Companion story →</div>
-        <div class="persona-price">From $4.99/month</div>
-      </a>
+      </div>
+    </a>
 
-      <a href="/map?persona=historian" class="persona-card persona-historian fade-in">
-        <div class="persona-glow persona-glow-historian"></div>
-        <div class="persona-icon">📜</div>
-        <div class="persona-tag">The Historian</div>
-        <h3>Grandparents & Eldest Kin</h3>
-        <p>Preserve vanishing memories, oral histories, and cultural migrations before they are lost. Speak your story directly onto the map. Let the family hear your voice forever.</p>
-        <div class="persona-features">
-          <span>Audio story recording</span>
-          <span>Migration mapping</span>
-          <span>Heritage typography</span>
+    <a href="/map?persona=historian" class="persona-panel persona-panel-r fade-in">
+      <div class="persona-panel-bg persona-bg-historian"></div>
+      <div class="persona-panel-content">
+        <div class="persona-panel-visual">
+          <div class="persona-panel-icon">📜</div>
+          <p class="persona-panel-num">02</p>
         </div>
-        <div class="persona-cta">Begin Historian story →</div>
-        <div class="persona-price">From $4.99/month</div>
-      </a>
-    </div>
+        <div class="persona-panel-text">
+          <p class="persona-panel-tag">The Historian · Grandparents &amp; Eldest Kin</p>
+          <h3 class="persona-panel-h">Speak your story onto<br/>the map before it fades.</h3>
+          <p class="persona-panel-desc">Oral histories, migration routes, and cultural memory — recorded in your own voice and anchored to the exact city on the globe where it happened.</p>
+          <div class="persona-panel-chips">
+            <span>Audio story recording</span>
+            <span>Migration mapping</span>
+            <span>Heritage typography</span>
+          </div>
+          <div class="persona-panel-footer">
+            <span class="persona-panel-cta">Begin Historian story →</span>
+            <span class="persona-panel-price">From $4.99/month</span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <a href="/map?persona=companion" class="persona-panel fade-in">
+      <div class="persona-panel-bg persona-bg-companion"></div>
+      <div class="persona-panel-content">
+        <div class="persona-panel-visual">
+          <div class="persona-panel-icon">🐾</div>
+          <p class="persona-panel-num">03</p>
+        </div>
+        <div class="persona-panel-text">
+          <p class="persona-panel-tag">The Companion · Pet Owners</p>
+          <h3 class="persona-panel-h">They're part of the story.<br/>Map them as such.</h3>
+          <p class="persona-panel-desc">Integrate your pets as permanent branches of your family lineage — their trails, their milestones, their irreplaceable place in the chapters that mattered most.</p>
+          <div class="persona-panel-chips">
+            <span>Animated paw-trails</span>
+            <span>Pet timeline nodes</span>
+            <span>Family lineage tree</span>
+          </div>
+          <div class="persona-panel-footer">
+            <span class="persona-panel-cta">Begin Companion story →</span>
+            <span class="persona-panel-price">From $4.99/month</span>
+          </div>
+        </div>
+      </div>
+    </a>
   </section>
 
-  <!-- FEATURES -->
-  <section id="features" class="section-full features-bg">
-    <div class="section">
-      <div class="text-center fade-in">
-        <p class="label">Core Features</p>
-        <h2 class="heading">Everything your<br/><em>legacy deserves.</em></h2>
-        <div class="divider"></div>
+  <!-- NUMBERS -->
+  <div class="numbers-section fade-in">
+    <div class="numbers-inner">
+      <div class="number-block">
+        <div class="number-main"><span class="number-n" data-target="1200">0</span><span class="number-suffix">+</span></div>
+        <p class="number-label">Families building legacies</p>
       </div>
+      <div class="number-divider"></div>
+      <div class="number-block">
+        <div class="number-main"><span class="number-n" data-target="18">0</span><span class="number-suffix">yr</span></div>
+        <p class="number-label">Sealed in encrypted vaults</p>
+      </div>
+      <div class="number-divider"></div>
+      <div class="number-block">
+        <div class="number-main"><span class="number-n" data-target="3">0</span><span class="number-suffix">×</span></div>
+        <p class="number-label">Generations in one map</p>
+      </div>
+      <div class="number-divider"></div>
+      <div class="number-block">
+        <div class="number-main"><span class="number-n">4.9</span><span class="number-suffix">★</span></div>
+        <p class="number-label">Average rating</p>
+      </div>
+    </div>
+  </div>
 
-      <div class="features-grid">
-        <div class="feature-card fade-in">
-          <div class="feature-icon-wrap feature-icon-map">🌍</div>
-          <h3>The Heritage Map</h3>
-          <p>A WebGL 3D globe is your family's living dashboard. Life events are pinned as glowing nodes across continents. Click Spain to hear Great-Grandfather's voice.</p>
-          <a href="/map" class="feature-link">Explore the map →</a>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon-wrap feature-icon-ai">🤖</div>
-          <h3>AI Interview Engine</h3>
-          <p>No more writer's block. Our AI dispatches deeply personalized weekly prompts — each tailored to your exact moment. Week 20 of pregnancy? We know exactly what to ask.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon-wrap feature-icon-lock">🔒</div>
-          <h3>The Digital Trust Fund</h3>
-          <p>Time-lock any memory, voice note, or geographic node. Your child sees a beautiful glowing padlock on their family map — with a live countdown to their 18th birthday.</p>
-          <a href="/vault" class="feature-link">See the vault →</a>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon-wrap feature-icon-book">📖</div>
-          <h3>The Aeterna Atlas</h3>
-          <p>When the time is right, our AI compiles your family's entire digital map, transcribed interviews, and photographs into a museum-quality, linen-bound coffee table book.</p>
-          <div class="feature-price">$150 – $300</div>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon-wrap feature-icon-key">🗝️</div>
-          <h3>The Heirloom Vault Key</h3>
-          <p>A weighted, engraved metallic coin embedded with an NFC chip. On your child's 18th birthday, they tap it to their phone. The vault opens. Your life's message plays.</p>
-          <div class="feature-price">$45 – $75</div>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon-wrap feature-icon-bio">🧬</div>
-          <h3>The Preservation Biokit</h3>
-          <p>Luxury glass vials for baby's first haircut, pet fur, hospital bands — each paired with a QR code that anchors them to the exact node on your family map.</p>
-          <div class="feature-price">$80 – $120</div>
-        </div>
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="feature-row fade-in">
+      <div class="feature-row-visual fv-globe">
+        <span class="feature-row-icon">🌍</span>
+        <div class="fv-glow"></div>
+      </div>
+      <div class="feature-row-text">
+        <p class="feature-row-num">01</p>
+        <h3>The Heritage Map</h3>
+        <p>A WebGL 3D globe is your family's living dashboard. Life events are pinned as glowing nodes across continents. Click Spain to hear Great-Grandfather's voice at every stop.</p>
+        <a href="/map" class="feature-link">Explore the map →</a>
+      </div>
+    </div>
+    <div class="feature-row feature-row-r fade-in">
+      <div class="feature-row-visual fv-ai">
+        <span class="feature-row-icon">🤖</span>
+        <div class="fv-glow"></div>
+      </div>
+      <div class="feature-row-text">
+        <p class="feature-row-num">02</p>
+        <h3>AI Interview Engine</h3>
+        <p>No more writer's block. Our AI dispatches deeply personalized weekly prompts — each tailored to your exact moment. Week 20 of pregnancy? We know exactly what to ask.</p>
+      </div>
+    </div>
+    <div class="feature-row fade-in">
+      <div class="feature-row-visual fv-lock">
+        <span class="feature-row-icon">🔒</span>
+        <div class="fv-glow"></div>
+      </div>
+      <div class="feature-row-text">
+        <p class="feature-row-num">03</p>
+        <h3>The Digital Trust Fund</h3>
+        <p>Time-lock any memory, voice note, or geographic node. Your child sees a glowing padlock on the family map — with a live countdown to their 18th birthday.</p>
+        <a href="/vault" class="feature-link">See the vault →</a>
       </div>
     </div>
   </section>
@@ -268,40 +263,6 @@ import Layout from '../layouts/Layout.astro';
           <span>Origin + Historian plan · Madrid</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PRICING TEASER -->
-  <section id="pricing" class="section">
-    <div class="text-center fade-in">
-      <p class="label">A legacy worth investing in</p>
-      <h2 class="heading">Simple, transparent<br/><em>pricing.</em></h2>
-      <div class="divider"></div>
-    </div>
-    <div class="pricing-preview fade-in">
-      <div class="pricing-card">
-        <div class="pricing-card-label">Origin Tier</div>
-        <div class="pricing-card-price">$9.99<span>/mo</span></div>
-        <p>Full pregnancy timeline. 9-month cycle. Lock everything in the vault before birth.</p>
-        <a href="/pricing" class="btn btn-outline" style="margin-top:1.5rem;width:100%;justify-content:center">Start free →</a>
-      </div>
-      <div class="pricing-card pricing-card-featured">
-        <div class="pricing-featured-badge">Most popular</div>
-        <div class="pricing-card-label">Guardian Tier</div>
-        <div class="pricing-card-price">$4.99<span>/mo</span></div>
-        <p>18-year encrypted preservation. The full heritage map. AI prompts. Physical heirloom access.</p>
-        <small class="pricing-ltv">$880+ lifetime value per family</small>
-        <a href="/pricing" class="btn btn-gold" style="margin-top:1.5rem;width:100%;justify-content:center">Begin the legacy →</a>
-      </div>
-      <div class="pricing-card">
-        <div class="pricing-card-label">Historian Tier</div>
-        <div class="pricing-card-price">$49<span>/yr</span></div>
-        <p>Oral history recording, ancestral migration maps, vintage heritage styling. A gift for the family.</p>
-        <a href="/pricing" class="btn btn-outline" style="margin-top:1.5rem;width:100%;justify-content:center">Explore →</a>
-      </div>
-    </div>
-    <div class="text-center" style="margin-top:2rem">
-      <a href="/pricing" class="body-text" style="color:var(--gold);text-decoration:underline">View full pricing details →</a>
     </div>
   </section>
 
@@ -492,11 +453,77 @@ import Layout from '../layouts/Layout.astro';
     font-size: .6rem;
   }
 
-  .hero-stats { display: flex; align-items: center; gap: 1.5rem; }
-  .stat { text-align: center; }
-  .stat-n { display: block; font-family: var(--font-serif); font-size: 2rem; color: var(--gold); line-height: 1; }
-  .stat-l { display: block; font-size: 0.7rem; color: rgba(245,239,230,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-top: .25rem; }
-  .stat-sep { width: 1px; height: 40px; background: var(--border); }
+  /* ── HERO STAGGER ──────────────────────── */
+  .hero-enter-1, .hero-enter-2, .hero-enter-3, .hero-enter-4 {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: hero-enter 0.7s ease forwards;
+  }
+  .hero-enter-1 { animation-delay: 0.15s; }
+  .hero-enter-2 { animation-delay: 0.35s; }
+  .hero-enter-3 { animation-delay: 0.55s; }
+  .hero-enter-4 { animation-delay: 0.75s; }
+  @keyframes hero-enter { to { opacity: 1; transform: translateY(0); } }
+
+  /* ── STATEMENT ─────────────────────────── */
+  .statement-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .statement-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 3rem;
+    align-items: start;
+    padding: 6rem 2.5rem 3rem;
+  }
+  .statement-line {
+    width: 2px;
+    height: 130px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin-top: 0.4rem;
+    opacity: 0.6;
+  }
+  .statement-body { display: flex; flex-direction: column; gap: 1rem; }
+  .statement-eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .statement-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    color: var(--ivory);
+  }
+  .statement-detail {
+    font-size: 1rem;
+    color: rgba(245,239,230,0.55);
+    line-height: 1.75;
+    max-width: 600px;
+    margin-top: 0.25rem;
+  }
+  .statement-tags {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem 5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .statement-tags span {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border: 1px solid rgba(201,169,110,0.25);
+    color: rgba(201,169,110,0.65);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+  }
 
   /* Hero globe */
   .hero-globe-wrap {
@@ -528,42 +555,6 @@ import Layout from '../layouts/Layout.astro';
     animation: badge-pulse 2s ease-in-out infinite;
   }
 
-  /* ── TRUST BAR ────────────────────────── */
-  .trust-bar {
-    background: rgba(201,169,110,0.04);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 1.5rem 2.5rem;
-  }
-  .trust-inner {
-    max-width: 900px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .trust-item { text-align: center; }
-  .trust-n { display: block; font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold); }
-  .trust-l { display: block; font-size: .7rem; color: rgba(245,239,230,.4); margin-top: .1rem; white-space: nowrap; }
-  .trust-sep { width: 1px; height: 32px; background: var(--border); }
-
-  /* ── MARQUEE ────────────────────────────── */
-  .marquee-wrap {
-    overflow: hidden;
-    padding: .75rem 0;
-    background: rgba(201,169,110,0.02);
-    display: flex;
-    flex-direction: column;
-    gap: .4rem;
-  }
-  .marquee {
-    display: flex; gap: 3rem;
-    animation: marquee-scroll 35s linear infinite;
-    white-space: nowrap; width: max-content;
-  }
-  .marquee-reverse { animation-name: marquee-scroll-rev; animation-duration: 28s; }
-  .marquee span { font-size: .75rem; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
-  @keyframes marquee-scroll { to { transform: translateX(-50%); } }
-  @keyframes marquee-scroll-rev { to { transform: translateX(50%); } }
 
   /* ── TEXT HELPERS ────────────────────────── */
   .text-center { text-align: center; }
@@ -573,85 +564,154 @@ import Layout from '../layouts/Layout.astro';
   .body-text { font-size: 1.05rem; color: rgba(245,239,230,.65); line-height: 1.75; max-width: 600px; margin: 0 auto; }
 
   /* ── PERSONAS ────────────────────────────── */
-  .personas-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
-  .persona-card {
-    border-radius: var(--radius-lg);
-    padding: 2.5rem 2rem;
-    border: 1px solid var(--border);
-    background: var(--deep-2);
-    display: flex; flex-direction: column; gap: 1rem;
-    transition: all 0.35s; cursor: pointer;
-    position: relative; overflow: hidden;
+  #personas { border-bottom: 1px solid var(--border); }
+  .persona-panel {
+    display: block;
+    position: relative;
+    min-height: 480px;
+    text-decoration: none;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
   }
-  .persona-glow {
-    position: absolute;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    filter: blur(60px);
-    top: -60px; right: -60px;
-    opacity: 0;
-    transition: opacity .4s;
-    pointer-events: none;
+  .persona-panel:last-child { border-bottom: none; }
+  .persona-panel:hover { background: rgba(255,255,255,0.012); }
+  .persona-panel-bg {
+    position: absolute; inset: 0;
+    opacity: 0.08;
+    transition: opacity 0.5s, transform 0.7s;
   }
-  .persona-glow-origin { background: rgba(107,141,214,0.3); }
-  .persona-glow-companion { background: rgba(184,134,11,0.3); }
-  .persona-glow-historian { background: rgba(201,169,110,0.3); }
-  .persona-card:hover .persona-glow { opacity: 1; }
-  .persona-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0,0,0,.4); }
-  .persona-origin:hover { border-color: #6b8dd6; }
-  .persona-companion:hover { border-color: #b8860b; }
-  .persona-historian:hover { border-color: var(--gold); }
+  .persona-panel:hover .persona-panel-bg { opacity: 0.16; transform: scale(1.03); }
+  .persona-bg-origin { background: radial-gradient(ellipse at 70% 40%, rgba(107,141,214,0.6), transparent 65%); }
+  .persona-bg-historian { background: radial-gradient(ellipse at 30% 60%, rgba(201,169,110,0.6), transparent 65%); }
+  .persona-bg-companion { background: radial-gradient(ellipse at 50% 30%, rgba(184,134,11,0.6), transparent 65%); }
+  .persona-panel-content {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .persona-panel-r .persona-panel-content { direction: rtl; }
+  .persona-panel-r .persona-panel-text,
+  .persona-panel-r .persona-panel-visual { direction: ltr; }
+  .persona-panel-visual { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .persona-panel-icon { font-size: 4rem; filter: drop-shadow(0 0 20px rgba(201,169,110,0.3)); }
+  .persona-panel-num {
+    font-family: var(--font-serif);
+    font-size: 5rem; line-height: 1;
+    color: rgba(245,239,230,0.06);
+    font-weight: 700;
+  }
+  .persona-panel-text { display: flex; flex-direction: column; gap: 1rem; }
+  .persona-panel-tag {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--gold); opacity: 0.8;
+  }
+  .persona-panel-h {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.2; color: var(--ivory);
+  }
+  .persona-panel-desc {
+    font-size: 1rem; color: rgba(245,239,230,0.6);
+    line-height: 1.7; max-width: 560px;
+  }
+  .persona-panel-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .persona-panel-chips span {
+    font-size: 0.72rem;
+    border: 1px solid rgba(201,169,110,0.25);
+    color: rgba(201,169,110,0.65);
+    padding: 0.3rem 0.75rem; border-radius: 999px;
+  }
+  .persona-panel-footer { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+  .persona-panel-cta { font-size: 0.9rem; font-weight: 600; color: var(--gold); }
+  .persona-panel:hover .persona-panel-cta { text-decoration: underline; }
+  .persona-panel-price { font-size: 0.75rem; color: rgba(245,239,230,0.4); }
 
-  .persona-icon { font-size: 2.5rem; position: relative; z-index: 1; }
-  .persona-tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .15em; color: var(--gold); }
-  .persona-origin .persona-tag { color: #6b8dd6; }
-  .persona-companion .persona-tag { color: #b8860b; }
-  .persona-card h3 { font-family: var(--font-serif); font-size: 1.4rem; color: var(--ivory); }
-  .persona-card p { font-size: .9rem; color: rgba(245,239,230,.6); line-height: 1.65; flex: 1; }
-  .persona-features { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
-  .persona-features span { font-size: .7rem; background: rgba(201,169,110,.08); border: 1px solid var(--border); color: var(--gold); padding: .25rem .6rem; border-radius: 999px; }
-  .persona-cta { font-size: .875rem; font-weight: 600; color: var(--gold); margin-top: auto; }
-  .persona-price { font-size: .72rem; color: rgba(245,239,230,.3); }
+  /* ── NUMBERS ─────────────────────────────── */
+  .numbers-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2.5rem;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,169,110,0.04), transparent 70%);
+  }
+  .numbers-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center;
+  }
+  .number-block { flex: 1; text-align: center; }
+  .number-main {
+    display: flex; align-items: baseline;
+    justify-content: center; gap: 0.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .number-n {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    color: var(--gold); line-height: 1;
+  }
+  .number-suffix {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    color: var(--gold-dark);
+  }
+  .number-label {
+    font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: rgba(245,239,230,0.4);
+  }
+  .number-divider { width: 1px; height: 60px; background: var(--border); flex-shrink: 0; }
 
   /* ── FEATURES ────────────────────────────── */
-  .features-bg { background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,.05), transparent 55%); }
-  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
-  .feature-card {
+  #features { border-bottom: 1px solid var(--border); }
+  .feature-row {
+    max-width: 1100px; margin: 0 auto;
+    padding: 5rem 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-row:last-child { border-bottom: none; }
+  .feature-row-r { direction: rtl; }
+  .feature-row-r .feature-row-text,
+  .feature-row-r .feature-row-visual { direction: ltr; }
+  .feature-row-visual {
+    position: relative; min-height: 280px;
+    border-radius: var(--radius-lg);
     background: var(--deep-2);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 2rem;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .feature-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, rgba(201,169,110,.04), transparent);
-    opacity: 0;
-    transition: opacity .3s;
-  }
-  .feature-card:hover::before { opacity: 1; }
-  .feature-card:hover { border-color: rgba(201,169,110,.4); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
-  .feature-icon-wrap {
-    width: 48px; height: 48px;
-    border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
-    margin-bottom: 1.25rem;
-    border: 1px solid var(--border);
-    background: var(--deep);
-    transition: all .3s;
+    overflow: hidden; transition: border-color 0.3s;
   }
-  .feature-card:hover .feature-icon-wrap { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,169,110,.15); }
-  .feature-card h3 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--ivory); margin-bottom: .75rem; }
-  .feature-card p { font-size: .875rem; color: rgba(245,239,230,.6); line-height: 1.65; }
-  .feature-link { display: inline-block; margin-top: 1rem; font-size: .875rem; color: var(--gold); font-weight: 500; }
+  .feature-row:hover .feature-row-visual { border-color: rgba(201,169,110,0.3); }
+  .feature-row-icon { font-size: 5rem; position: relative; z-index: 1; }
+  .fv-glow {
+    position: absolute; inset: 0;
+    transition: opacity 0.4s; opacity: 0.6;
+  }
+  .feature-row:hover .fv-glow { opacity: 1.5; }
+  .fv-globe .fv-glow { background: radial-gradient(circle at center, rgba(107,141,214,0.18), transparent 70%); }
+  .fv-ai .fv-glow { background: radial-gradient(circle at center, rgba(201,169,110,0.14), transparent 70%); }
+  .fv-lock .fv-glow { background: radial-gradient(circle at center, rgba(184,134,11,0.15), transparent 70%); }
+  .feature-row-text { display: flex; flex-direction: column; gap: 1rem; }
+  .feature-row-num {
+    font-family: var(--font-serif);
+    font-size: 4.5rem; line-height: 1;
+    color: rgba(245,239,230,0.04);
+    margin-bottom: -0.75rem;
+  }
+  .feature-row-text h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--ivory);
+  }
+  .feature-row-text p {
+    font-size: 1rem; color: rgba(245,239,230,0.6);
+    line-height: 1.75; max-width: 480px;
+  }
+  .feature-link { display: inline-block; margin-top: 0.5rem; font-size: 0.875rem; color: var(--gold); font-weight: 500; }
   .feature-link:hover { text-decoration: underline; }
-  .feature-price { margin-top: 1rem; font-size: .875rem; color: var(--gold); font-weight: 600; }
 
   /* ── VAULT TEASER ────────────────────────── */
   .vault-teaser { padding: 8rem 5rem; background: radial-gradient(ellipse at center, rgba(201,169,110,.07), transparent 65%); }
@@ -732,22 +792,6 @@ import Layout from '../layouts/Layout.astro';
   .testimonial-author strong { display: block; color: var(--ivory); font-size: .9rem; }
   .testimonial-author span { font-size: .75rem; color: rgba(245,239,230,.4); }
 
-  /* ── PRICING PREVIEW ─────────────────────── */
-  .pricing-preview { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
-  .pricing-card {
-    background: var(--deep-2); border: 1px solid var(--border);
-    border-radius: var(--radius-lg); padding: 2.5rem 2rem;
-    display: flex; flex-direction: column; position: relative;
-    transition: all .3s;
-  }
-  .pricing-card:hover { transform: translateY(-4px); }
-  .pricing-card-featured { border-color: var(--gold); background: linear-gradient(135deg, rgba(201,169,110,.07), var(--deep-2)); box-shadow: 0 8px 40px rgba(201,169,110,.1); }
-  .pricing-featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--deep); font-size: .7rem; font-weight: 700; padding: .3rem 1rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
-  .pricing-card-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); margin-bottom: .5rem; }
-  .pricing-card-price { font-family: var(--font-serif); font-size: 3rem; color: var(--ivory); line-height: 1; margin-bottom: 1rem; }
-  .pricing-card-price span { font-size: 1rem; color: var(--muted); }
-  .pricing-card p { font-size: .875rem; color: rgba(245,239,230,.6); line-height: 1.65; flex: 1; }
-  .pricing-ltv { display: block; margin-top: .75rem; font-size: .72rem; color: var(--gold); opacity: .7; }
 
   /* ── FINAL CTA ───────────────────────────── */
   .final-cta {
@@ -799,14 +843,23 @@ import Layout from '../layouts/Layout.astro';
     .hero-content { display: flex; flex-direction: column; align-items: center; }
     .hero-sub { text-align: center; }
     .hero-globe-wrap { display: none; }
-    .hero-stats { justify-content: center; }
-    .personas-grid, .features-grid, .pricing-preview { grid-template-columns: 1fr; }
+    .statement-inner { grid-template-columns: 1fr; padding: 4rem 1.5rem 2rem; }
+    .statement-line { display: none; }
+    .statement-tags { padding: 0 1.5rem 4rem; }
+    .persona-panel-content { grid-template-columns: 1fr; gap: 2rem; }
+    .persona-panel-r .persona-panel-content { direction: ltr; }
+    .persona-panel-visual { flex-direction: row; justify-content: flex-start; }
+    .persona-panel-num { font-size: 3rem; }
+    .feature-row { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+    .feature-row-r { direction: ltr; }
+    .feature-row-visual { min-height: 200px; }
+    .numbers-inner { flex-wrap: wrap; gap: 2rem; }
+    .number-divider { display: none; }
+    .number-block { min-width: 45%; }
     .vault-teaser { padding: 5rem 2rem; }
     .vault-teaser-inner { grid-template-columns: 1fr; gap: 3rem; }
     .footer-inner { flex-direction: column; gap: 2rem; }
     .footer-links { flex-wrap: wrap; gap: 2rem; }
-    .trust-sep { display: none; }
-    .trust-inner { gap: 1.5rem; }
   }
   @media (max-width: 640px) {
     .hero { padding: 6rem 1.5rem 3rem; }
@@ -905,7 +958,7 @@ import Layout from '../layouts/Layout.astro';
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
   // ─── Animated stat counters ───────────────────────────────────────
-  document.querySelectorAll<HTMLElement>('.stat-n[data-target]').forEach(el => {
+  document.querySelectorAll<HTMLElement>('.number-n[data-target]').forEach(el => {
     const target = parseInt(el.dataset.target ?? '0', 10);
     const statObs = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
