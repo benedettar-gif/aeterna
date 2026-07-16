@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Aeterna — Trace your journey. Preserve your legacy.">
+
   <!-- NAV -->
   <nav class="nav">
     <span class="nav-logo">Aeterna</span>
@@ -12,38 +13,52 @@ import Layout from '../layouts/Layout.astro';
       <li><a href="/pricing">Pricing</a></li>
       <li><a href="/map">Heritage Map</a></li>
     </ul>
-    <a href="/onboard" class="nav-cta">Begin your story →</a>
+    <a href="/map" class="nav-cta">Begin your story →</a>
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="hero">
+    <!-- Particle canvas -->
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+    <!-- Animated background -->
     <div class="hero-bg">
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
       <div class="hero-orb hero-orb-3"></div>
       <div class="hero-grid"></div>
     </div>
-    <div class="hero-content">
-      <div class="hero-badge">✦ Premium Heritage Platform</div>
+
+    <!-- Mouse glow follower -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Content -->
+    <div class="hero-content" id="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Premium Heritage Platform</span>
+      </div>
       <h1 class="hero-headline">
-        Trace your journey.<br />
-        <em>Preserve your legacy.</em>
+        <span class="hero-line-1">Trace your journey.</span><br />
+        <em id="typewriter" class="hero-line-2"></em>
       </h1>
       <p class="hero-sub">
         An interactive, multi-generational map that captures your family's story across continents, generations, and lifetimes — then time-locks it for the ones who come next.
       </p>
       <div class="hero-actions">
-        <a href="/onboard" class="btn btn-gold">Begin your story</a>
-        <a href="/map" class="btn btn-outline">See the heritage map</a>
+        <a href="/map" class="btn btn-gold">Begin your story</a>
+        <a href="/map" class="btn btn-outline btn-play">
+          <span class="play-icon">▶</span> See the heritage map
+        </a>
       </div>
       <div class="hero-stats">
         <div class="stat">
-          <span class="stat-n">18</span>
+          <span class="stat-n" data-target="18">0</span>
           <span class="stat-l">Years of secure preservation</span>
         </div>
         <div class="stat-sep"></div>
         <div class="stat">
-          <span class="stat-n">3</span>
+          <span class="stat-n" data-target="3">0</span>
           <span class="stat-l">Generations in one map</span>
         </div>
         <div class="stat-sep"></div>
@@ -53,34 +68,57 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
     </div>
-    <div class="hero-globe-preview">
-      <div class="globe-ring globe-ring-1"></div>
-      <div class="globe-ring globe-ring-2"></div>
-      <div class="globe-ring globe-ring-3"></div>
-      <div class="globe-core">
-        <div class="globe-nodes">
-          <div class="globe-node" style="top:30%;left:28%">
-            <div class="node-dot"></div>
-            <div class="node-label">Madrid, 1952</div>
-          </div>
-          <div class="globe-node" style="top:45%;left:48%">
-            <div class="node-dot node-dot-active"></div>
-            <div class="node-label">Lisbon, 1978</div>
-          </div>
-          <div class="globe-node" style="top:22%;left:60%">
-            <div class="node-dot"></div>
-            <div class="node-label">Paris, 1994</div>
-          </div>
-          <div class="globe-node" style="top:58%;left:34%">
-            <div class="node-dot node-dot-locked"></div>
-            <div class="node-label node-label-locked">🔒 2042</div>
+
+    <!-- Live 3D globe -->
+    <div class="hero-globe-wrap" id="hero-globe-wrap">
+      <!-- CSS fallback shown until globe.gl loads -->
+      <div class="globe-fallback" id="globe-fallback">
+        <div class="globe-ring globe-ring-1"></div>
+        <div class="globe-ring globe-ring-2"></div>
+        <div class="globe-ring globe-ring-3"></div>
+        <div class="globe-core">
+          <div class="globe-nodes">
+            <div class="globe-node" style="top:30%;left:28%">
+              <div class="node-dot"></div>
+              <div class="node-label">Madrid, 1952</div>
+            </div>
+            <div class="globe-node" style="top:45%;left:48%">
+              <div class="node-dot node-dot-active"></div>
+              <div class="node-label">Lisbon, 1978</div>
+            </div>
+            <div class="globe-node" style="top:22%;left:60%">
+              <div class="node-dot"></div>
+              <div class="node-label">Paris, 1994</div>
+            </div>
+            <div class="globe-node" style="top:58%;left:34%">
+              <div class="node-dot node-dot-locked"></div>
+              <div class="node-label node-label-locked">🔒 2042</div>
+            </div>
           </div>
         </div>
+      </div>
+      <!-- Scroll hint on the globe -->
+      <div class="globe-caption">
+        <span class="globe-caption-dot"></span>
+        <span>Live family map · 5 memories pinned</span>
       </div>
     </div>
   </section>
 
-  <!-- SCROLL MARQUEE -->
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item"><span class="trust-n">1,200+</span><span class="trust-l">Families building legacies</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span class="trust-n">4.9</span><span class="trust-l">★★★★★ Average rating</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span class="trust-n">18yr</span><span class="trust-l">Cryptographic preservation</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span class="trust-n">SOC 2</span><span class="trust-l">Security compliant</span></div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
   <div class="marquee-wrap">
     <div class="marquee">
       <span>Heritage Maps ✦</span>
@@ -94,6 +132,18 @@ import Layout from '../layouts/Layout.astro';
       <span>AI Memory Prompts ✦</span>
       <span>Physical Heirlooms ✦</span>
     </div>
+    <div class="marquee marquee-reverse">
+      <span>Audio Memories ✦</span>
+      <span>Migration Maps ✦</span>
+      <span>Museum-Quality Books ✦</span>
+      <span>NFC Heirloom Keys ✦</span>
+      <span>Biokit Preservation ✦</span>
+      <span>Smart Countdown Locks ✦</span>
+      <span>Audio Memories ✦</span>
+      <span>Migration Maps ✦</span>
+      <span>Museum-Quality Books ✦</span>
+      <span>NFC Heirloom Keys ✦</span>
+    </div>
   </div>
 
   <!-- PERSONAS -->
@@ -102,12 +152,12 @@ import Layout from '../layouts/Layout.astro';
       <p class="label">Who Aeterna is for</p>
       <h2 class="heading">Your story.<br/><em>Your experience.</em></h2>
       <div class="divider"></div>
-      <p class="body-text">Aeterna adapts to you. Our Adaptive Frontend Engine morphs the entire interface to match your role and emotional context — from the moment you sign up.</p>
+      <p class="body-text">Aeterna adapts to you. Our Adaptive Frontend Engine morphs the entire interface to match your role — from the moment you sign up.</p>
     </div>
 
     <div class="personas-grid">
-      <!-- Origin -->
-      <a href="/onboard?persona=origin" class="persona-card persona-origin fade-in">
+      <a href="/map?persona=origin" class="persona-card persona-origin fade-in">
+        <div class="persona-glow persona-glow-origin"></div>
         <div class="persona-icon">🌱</div>
         <div class="persona-tag">The Origin</div>
         <h3>Expecting Parents</h3>
@@ -121,8 +171,8 @@ import Layout from '../layouts/Layout.astro';
         <div class="persona-price">From $9.99/month</div>
       </a>
 
-      <!-- Companion -->
-      <a href="/onboard?persona=companion" class="persona-card persona-companion fade-in">
+      <a href="/map?persona=companion" class="persona-card persona-companion fade-in">
+        <div class="persona-glow persona-glow-companion"></div>
         <div class="persona-icon">🐾</div>
         <div class="persona-tag">The Companion</div>
         <h3>Pet Owners</h3>
@@ -136,8 +186,8 @@ import Layout from '../layouts/Layout.astro';
         <div class="persona-price">From $4.99/month</div>
       </a>
 
-      <!-- Historian -->
-      <a href="/onboard?persona=historian" class="persona-card persona-historian fade-in">
+      <a href="/map?persona=historian" class="persona-card persona-historian fade-in">
+        <div class="persona-glow persona-glow-historian"></div>
         <div class="persona-icon">📜</div>
         <div class="persona-tag">The Historian</div>
         <h3>Grandparents & Eldest Kin</h3>
@@ -164,38 +214,38 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="features-grid">
         <div class="feature-card fade-in">
-          <div class="feature-icon">🌍</div>
+          <div class="feature-icon-wrap feature-icon-map">🌍</div>
           <h3>The Heritage Map</h3>
-          <p>A WebGL 3D globe is your family's living dashboard. Life events are pinned as glowing nodes across continents. Click Spain to hear Great-Grandfather's voice. Click Portugal to see where the family dog roamed.</p>
+          <p>A WebGL 3D globe is your family's living dashboard. Life events are pinned as glowing nodes across continents. Click Spain to hear Great-Grandfather's voice.</p>
           <a href="/map" class="feature-link">Explore the map →</a>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">🤖</div>
+          <div class="feature-icon-wrap feature-icon-ai">🤖</div>
           <h3>AI Interview Engine</h3>
-          <p>No more writer's block. Our AI dispatches deeply personalized weekly prompts to you and your relatives — each tailored to your exact moment. Week 20 of pregnancy? We know exactly what to ask.</p>
+          <p>No more writer's block. Our AI dispatches deeply personalized weekly prompts — each tailored to your exact moment. Week 20 of pregnancy? We know exactly what to ask.</p>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">🔒</div>
+          <div class="feature-icon-wrap feature-icon-lock">🔒</div>
           <h3>The Digital Trust Fund</h3>
-          <p>Time-lock any memory, voice note, or geographic node. Your child sees a beautiful glowing padlock on their family map — with a live countdown to their 18th birthday. The anticipation alone is the gift.</p>
+          <p>Time-lock any memory, voice note, or geographic node. Your child sees a beautiful glowing padlock on their family map — with a live countdown to their 18th birthday.</p>
           <a href="/vault" class="feature-link">See the vault →</a>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">📖</div>
+          <div class="feature-icon-wrap feature-icon-book">📖</div>
           <h3>The Aeterna Atlas</h3>
-          <p>When the time is right, our AI compiles your family's entire digital map, transcribed interviews, and photographs into a museum-quality, linen-bound coffee table book. Your story in print, forever.</p>
+          <p>When the time is right, our AI compiles your family's entire digital map, transcribed interviews, and photographs into a museum-quality, linen-bound coffee table book.</p>
           <div class="feature-price">$150 – $300</div>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">🗝️</div>
+          <div class="feature-icon-wrap feature-icon-key">🗝️</div>
           <h3>The Heirloom Vault Key</h3>
-          <p>A weighted, engraved metallic coin embedded with an NFC chip. On your child's 18th birthday, they tap it to their phone. The vault opens. Your life's message plays. Nothing else in the world feels like this.</p>
+          <p>A weighted, engraved metallic coin embedded with an NFC chip. On your child's 18th birthday, they tap it to their phone. The vault opens. Your life's message plays.</p>
           <div class="feature-price">$45 – $75</div>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">🧬</div>
+          <div class="feature-icon-wrap feature-icon-bio">🧬</div>
           <h3>The Preservation Biokit</h3>
-          <p>Luxury glass vials for baby's first haircut, pet fur, hospital bands — each paired with a QR code that anchors them to the exact node on your family map. Physical and digital, unified.</p>
+          <p>Luxury glass vials for baby's first haircut, pet fur, hospital bands — each paired with a QR code that anchors them to the exact node on your family map.</p>
           <div class="feature-price">$80 – $120</div>
         </div>
       </div>
@@ -207,17 +257,40 @@ import Layout from '../layouts/Layout.astro';
     <div class="vault-teaser-inner fade-in">
       <div class="vault-lock-preview">
         <div class="vault-glow"></div>
+        <div class="vault-rings">
+          <div class="vault-ring vault-ring-1"></div>
+          <div class="vault-ring vault-ring-2"></div>
+        </div>
         <div class="vault-lock-icon">🔒</div>
         <div class="vault-countdown-preview">
-          <span class="vault-countdown-n">6,205</span>
+          <span class="vault-countdown-n" id="vault-days">6,205</span>
           <span class="vault-countdown-l">days remaining</span>
         </div>
+        <div class="vault-progress-bar">
+          <div class="vault-progress-fill" id="vault-progress"></div>
+        </div>
+        <p class="vault-progress-label">Time elapsed since 2024</p>
       </div>
       <div class="vault-teaser-text">
         <p class="label">The Cryptographic Milestone Lock</p>
-        <h2 class="heading">They won't remember the<br/>journey that brought them here.</h2>
-        <p class="body-text">Track it now. Lock it away. Hand them their history when they turn 18.<br/>Secured by cryptographic smart locks. Beautifully designed for the moment they open it.</p>
-        <a href="/vault" class="btn btn-gold" style="margin-top:2rem">See the vault experience →</a>
+        <h2 class="heading" style="text-align:left">They won't remember the<br/>journey that brought them here.</h2>
+        <p class="body-text" style="text-align:left;margin:1.5rem 0 0">Track it now. Lock it away. Hand them their history when they turn 18.<br/>Secured by cryptographic smart locks. Beautifully designed for the moment they open it.</p>
+        <a href="/vault" class="btn btn-gold" style="margin-top:2rem;display:inline-flex">See the vault experience →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section fade-in">
+    <div class="testimonial-inner">
+      <div class="testimonial-quote">"</div>
+      <blockquote>My grandmother recorded her migration from Galicia to Madrid in 1952. She died two years later. My children can now walk that route on the globe and hear her voice at every stop. Aeterna gave us back a woman we never met.</blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">M.R.</div>
+        <div>
+          <strong>María R.</strong>
+          <span>Origin + Historian plan · Madrid</span>
+        </div>
       </div>
     </div>
   </section>
@@ -256,12 +329,33 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <canvas id="cta-canvas" class="cta-canvas"></canvas>
+    <div class="final-cta-inner fade-in">
+      <p class="label" style="color:rgba(201,169,110,0.7)">Begin today</p>
+      <h2 class="final-cta-heading">The best time to start<br/><em>was at the beginning.</em></h2>
+      <p style="color:rgba(245,239,230,0.55);max-width:480px;margin:1.5rem auto;line-height:1.75;font-size:1.05rem">
+        The second best time is now. Every day without Aeterna is a memory that fades a little further.
+      </p>
+      <div class="final-cta-actions">
+        <a href="/map" class="btn btn-gold btn-large">Begin your story →</a>
+        <a href="/map" class="btn btn-outline">Explore the map</a>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="nav-logo">Aeterna</span>
         <p>Trace your journey. Preserve your legacy.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">𝕏</a>
+          <a href="#" class="footer-social">in</a>
+          <a href="#" class="footer-social">ig</a>
+        </div>
       </div>
       <div class="footer-links">
         <div>
@@ -279,13 +373,13 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Aeterna. All rights reserved.</p>
+      <p>© 2026 Aeterna. All rights reserved. Built on Wix Headless.</p>
     </div>
   </footer>
 </Layout>
 
 <style>
-  /* HERO */
+  /* ── HERO ───────────────────────────────── */
   .hero {
     min-height: 100vh;
     display: grid;
@@ -296,62 +390,147 @@ import Layout from '../layouts/Layout.astro';
     position: relative;
     overflow: hidden;
   }
+
+  .particle-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
   .hero-bg { position: absolute; inset: 0; z-index: 0; }
   .hero-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.12;
+    filter: blur(90px);
   }
-  .hero-orb-1 { width: 600px; height: 600px; background: var(--gold); top: -200px; right: -100px; }
-  .hero-orb-2 { width: 400px; height: 400px; background: #6b8dd6; bottom: -100px; left: -100px; }
-  .hero-orb-3 { width: 300px; height: 300px; background: #c9a96e; top: 50%; left: 40%; }
+  .hero-orb-1 {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,169,110,0.18), transparent 70%);
+    top: -200px; right: -150px;
+    animation: orb-drift-1 18s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(107,141,214,0.12), transparent 70%);
+    bottom: -150px; left: -100px;
+    animation: orb-drift-2 22s ease-in-out infinite;
+  }
+  .hero-orb-3 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(201,169,110,0.1), transparent 70%);
+    top: 40%; left: 35%;
+    animation: orb-drift-3 14s ease-in-out infinite;
+  }
+  @keyframes orb-drift-1 { 0%,100% { transform: translate(0,0); } 33% { transform: translate(-40px,30px); } 66% { transform: translate(20px,-50px); } }
+  @keyframes orb-drift-2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,-40px); } }
+  @keyframes orb-drift-3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20px,20px) scale(1.15); } }
+
   .hero-grid {
     position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(201,169,110,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201,169,110,0.05) 1px, transparent 1px);
+    background-image:
+      linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
     background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
   }
-  .hero-content { position: relative; z-index: 1; }
+
+  /* Mouse glow */
+  .cursor-glow {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.08), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: left .12s ease, top .12s ease;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
   .hero-badge {
-    display: inline-block;
-    border: 1px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    border: 1px solid rgba(201,169,110,0.4);
     color: var(--gold);
-    padding: 0.35rem 1rem;
+    padding: 0.35rem 1rem 0.35rem 0.6rem;
     border-radius: 999px;
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    background: rgba(201,169,110,0.05);
+    backdrop-filter: blur(4px);
   }
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+    animation: badge-pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes badge-pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
   .hero-headline {
     font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
     line-height: 1.15;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     color: var(--ivory);
   }
-  .hero-headline em { color: var(--gold); font-style: italic; }
+  .hero-line-1 { display: block; }
+  .hero-line-2 {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+    min-height: 1.2em;
+  }
+  .hero-line-2::after {
+    content: '|';
+    animation: blink .8s step-end infinite;
+    color: rgba(201,169,110,0.7);
+    font-style: normal;
+    font-weight: 300;
+  }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+  .hero-line-2.done::after { display: none; }
+
   .hero-sub {
     font-size: 1.1rem;
-    color: rgba(245,239,230,0.7);
-    line-height: 1.7;
+    color: rgba(245,239,230,0.65);
+    line-height: 1.75;
     max-width: 520px;
     margin-bottom: 2.5rem;
   }
+
   .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+  .btn-play { gap: .6rem; }
+  .play-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(201,169,110,0.15);
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .6rem;
+  }
+
   .hero-stats { display: flex; align-items: center; gap: 1.5rem; }
   .stat { text-align: center; }
-  .stat-n { display: block; font-family: var(--font-serif); font-size: 2rem; color: var(--gold); }
-  .stat-l { display: block; font-size: 0.72rem; color: rgba(245,239,230,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-n { display: block; font-family: var(--font-serif); font-size: 2rem; color: var(--gold); line-height: 1; }
+  .stat-l { display: block; font-size: 0.7rem; color: rgba(245,239,230,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-top: .25rem; }
   .stat-sep { width: 1px; height: 40px; background: var(--border); }
 
-  /* Globe preview */
-  .hero-globe-preview {
-    position: relative; z-index: 1;
-    width: 480px; height: 480px;
+  /* Hero globe */
+  .hero-globe-wrap {
+    position: relative;
+    z-index: 2;
+    width: 500px; height: 500px;
     margin: 0 auto;
   }
+
+  .globe-fallback { position: absolute; inset: 0; }
   .globe-ring {
     position: absolute;
     border-radius: 50%;
@@ -360,10 +539,11 @@ import Layout from '../layouts/Layout.astro';
     transform: translate(-50%,-50%);
     animation: spin linear infinite;
   }
-  .globe-ring-1 { width: 100%; height: 100%; border-color: rgba(201,169,110,0.15); animation-duration: 30s; }
-  .globe-ring-2 { width: 75%; height: 75%; border-color: rgba(201,169,110,0.25); animation-duration: 20s; animation-direction: reverse; }
-  .globe-ring-3 { width: 50%; height: 50%; border-color: rgba(201,169,110,0.35); animation-duration: 15s; }
+  .globe-ring-1 { width: 100%; height: 100%; border-color: rgba(201,169,110,0.12); animation-duration: 30s; }
+  .globe-ring-2 { width: 75%; height: 75%; border-color: rgba(201,169,110,0.22); animation-duration: 20s; animation-direction: reverse; }
+  .globe-ring-3 { width: 50%; height: 50%; border-color: rgba(201,169,110,0.32); animation-duration: 15s; }
   @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
   .globe-core {
     position: absolute; inset: 10%;
     border-radius: 50%;
@@ -372,131 +552,503 @@ import Layout from '../layouts/Layout.astro';
     overflow: hidden;
   }
   .globe-nodes { position: absolute; inset: 0; }
-  .globe-node { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .globe-node { position: absolute; display: flex; flex-direction: column; align-items: center; gap: .25rem; }
   .node-dot {
     width: 10px; height: 10px; border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 12px var(--gold);
+    background: var(--gold); box-shadow: 0 0 12px var(--gold);
     animation: pulse-node 2s ease-in-out infinite;
   }
   .node-dot-active { background: #6b8dd6; box-shadow: 0 0 16px #6b8dd6; width: 14px; height: 14px; }
   .node-dot-locked { background: rgba(201,169,110,0.3); box-shadow: none; animation: none; }
   @keyframes pulse-node { 0%,100% { opacity:1; transform: scale(1); } 50% { opacity:0.6; transform: scale(1.3); } }
   .node-label {
-    font-size: 0.65rem; white-space: nowrap;
-    background: rgba(13,17,23,0.85); border: 1px solid var(--border);
-    padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--parchment);
+    font-size: .65rem; white-space: nowrap;
+    background: rgba(13,17,23,.85); border: 1px solid var(--border);
+    padding: .2rem .5rem; border-radius: 4px; color: var(--parchment);
   }
   .node-label-locked { color: var(--gold); }
 
-  /* Marquee */
-  .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1rem 0; background: rgba(201,169,110,0.03); }
-  .marquee { display: flex; gap: 3rem; animation: marquee 30s linear infinite; white-space: nowrap; width: max-content; }
-  .marquee span { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+  .globe-caption {
+    position: absolute;
+    bottom: -2rem;
+    left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: .4rem;
+    font-size: .72rem; color: rgba(245,239,230,.35);
+    white-space: nowrap;
+  }
+  .globe-caption-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); opacity: .6;
+    animation: badge-pulse 2s ease-in-out infinite;
+  }
 
-  /* Text helpers */
+  /* ── TRUST BAR ────────────────────────── */
+  .trust-bar {
+    background: rgba(201,169,110,0.04);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+  }
+  .trust-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .trust-item { text-align: center; }
+  .trust-n { display: block; font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold); }
+  .trust-l { display: block; font-size: .7rem; color: rgba(245,239,230,.4); margin-top: .1rem; white-space: nowrap; }
+  .trust-sep { width: 1px; height: 32px; background: var(--border); }
+
+  /* ── MARQUEE ────────────────────────────── */
+  .marquee-wrap {
+    overflow: hidden;
+    padding: .75rem 0;
+    background: rgba(201,169,110,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+  }
+  .marquee {
+    display: flex; gap: 3rem;
+    animation: marquee-scroll 35s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  .marquee-reverse { animation-name: marquee-scroll-rev; animation-duration: 28s; }
+  .marquee span { font-size: .75rem; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
+  @keyframes marquee-scroll { to { transform: translateX(-50%); } }
+  @keyframes marquee-scroll-rev { to { transform: translateX(50%); } }
+
+  /* ── TEXT HELPERS ────────────────────────── */
   .text-center { text-align: center; }
-  .label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
   .heading { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; color: var(--ivory); }
   .heading em { color: var(--gold); font-style: italic; }
-  .body-text { font-size: 1.05rem; color: rgba(245,239,230,0.65); line-height: 1.75; max-width: 600px; margin: 0 auto; }
+  .body-text { font-size: 1.05rem; color: rgba(245,239,230,.65); line-height: 1.75; max-width: 600px; margin: 0 auto; }
 
-  /* Personas */
+  /* ── PERSONAS ────────────────────────────── */
   .personas-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
   .persona-card {
     border-radius: var(--radius-lg);
     padding: 2.5rem 2rem;
     border: 1px solid var(--border);
     background: var(--deep-2);
-    display: flex; flex-direction: column;
-    gap: 1rem;
-    transition: all 0.3s;
-    cursor: pointer;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: all 0.35s; cursor: pointer;
+    position: relative; overflow: hidden;
   }
-  .persona-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
-  .persona-icon { font-size: 2.5rem; }
-  .persona-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); }
+  .persona-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    filter: blur(60px);
+    top: -60px; right: -60px;
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .persona-glow-origin { background: rgba(107,141,214,0.3); }
+  .persona-glow-companion { background: rgba(184,134,11,0.3); }
+  .persona-glow-historian { background: rgba(201,169,110,0.3); }
+  .persona-card:hover .persona-glow { opacity: 1; }
+  .persona-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0,0,0,.4); }
+  .persona-origin:hover { border-color: #6b8dd6; }
+  .persona-companion:hover { border-color: #b8860b; }
+  .persona-historian:hover { border-color: var(--gold); }
+
+  .persona-icon { font-size: 2.5rem; position: relative; z-index: 1; }
+  .persona-tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .15em; color: var(--gold); }
+  .persona-origin .persona-tag { color: #6b8dd6; }
+  .persona-companion .persona-tag { color: #b8860b; }
   .persona-card h3 { font-family: var(--font-serif); font-size: 1.4rem; color: var(--ivory); }
-  .persona-card p { font-size: 0.9rem; color: rgba(245,239,230,0.6); line-height: 1.6; flex: 1; }
-  .persona-features { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
-  .persona-features span { font-size: 0.7rem; background: rgba(201,169,110,0.1); border: 1px solid var(--border); color: var(--gold); padding: 0.25rem 0.6rem; border-radius: 999px; }
-  .persona-cta { font-size: 0.875rem; font-weight: 600; color: var(--gold); margin-top: auto; }
-  .persona-price { font-size: 0.75rem; color: rgba(245,239,230,0.35); }
+  .persona-card p { font-size: .9rem; color: rgba(245,239,230,.6); line-height: 1.65; flex: 1; }
+  .persona-features { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .persona-features span { font-size: .7rem; background: rgba(201,169,110,.08); border: 1px solid var(--border); color: var(--gold); padding: .25rem .6rem; border-radius: 999px; }
+  .persona-cta { font-size: .875rem; font-weight: 600; color: var(--gold); margin-top: auto; }
+  .persona-price { font-size: .72rem; color: rgba(245,239,230,.3); }
 
-  /* Persona card themes */
-  .persona-origin:hover { border-color: #6b8dd6; box-shadow: 0 8px 32px rgba(107,141,214,0.15); }
-  .persona-origin:hover .persona-tag,
-  .persona-origin:hover .persona-cta,
-  .persona-origin:hover .persona-features span { color: #6b8dd6; border-color: rgba(107,141,214,0.3); }
-
-  .persona-companion:hover { border-color: #b8860b; box-shadow: 0 8px 32px rgba(184,134,11,0.15); }
-  .persona-historian:hover .persona-tag { color: var(--gold); }
-
-  /* Features */
-  .features-bg { background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.06), transparent 60%); }
+  /* ── FEATURES ────────────────────────────── */
+  .features-bg { background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,.05), transparent 55%); }
   .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
-  .feature-card { background: var(--deep-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s; }
-  .feature-card:hover { border-color: var(--gold); transform: translateY(-4px); }
-  .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
-  .feature-card h3 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--ivory); margin-bottom: 0.75rem; }
-  .feature-card p { font-size: 0.875rem; color: rgba(245,239,230,0.6); line-height: 1.65; }
-  .feature-link { display: inline-block; margin-top: 1rem; font-size: 0.875rem; color: var(--gold); font-weight: 500; }
-  .feature-price { margin-top: 1rem; font-size: 0.875rem; color: var(--gold); font-weight: 600; }
+  .feature-card {
+    background: var(--deep-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(201,169,110,.04), transparent);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-card:hover { border-color: rgba(201,169,110,.4); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .feature-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--deep);
+    transition: all .3s;
+  }
+  .feature-card:hover .feature-icon-wrap { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,169,110,.15); }
+  .feature-card h3 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--ivory); margin-bottom: .75rem; }
+  .feature-card p { font-size: .875rem; color: rgba(245,239,230,.6); line-height: 1.65; }
+  .feature-link { display: inline-block; margin-top: 1rem; font-size: .875rem; color: var(--gold); font-weight: 500; }
+  .feature-link:hover { text-decoration: underline; }
+  .feature-price { margin-top: 1rem; font-size: .875rem; color: var(--gold); font-weight: 600; }
 
-  /* Vault teaser */
-  .vault-teaser { padding: 8rem 5rem; background: radial-gradient(ellipse at center, rgba(201,169,110,0.08), transparent 70%); }
-  .vault-teaser-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  /* ── VAULT TEASER ────────────────────────── */
+  .vault-teaser { padding: 8rem 5rem; background: radial-gradient(ellipse at center, rgba(201,169,110,.07), transparent 65%); }
+  .vault-teaser-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
   .vault-lock-preview { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; position: relative; }
-  .vault-glow { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.15), transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: glow-pulse 3s ease-in-out infinite; }
-  @keyframes glow-pulse { 0%,100% { opacity:0.6; transform: translate(-50%,-50%) scale(1); } 50% { opacity:1; transform: translate(-50%,-50%) scale(1.1); } }
-  .vault-lock-icon { font-size: 6rem; position: relative; z-index: 1; filter: drop-shadow(0 0 24px rgba(201,169,110,0.4)); animation: float 4s ease-in-out infinite; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  .vault-countdown-preview { text-align: center; background: rgba(201,169,110,0.08); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 2.5rem; position: relative; z-index: 1; }
-  .vault-countdown-n { display: block; font-family: var(--font-serif); font-size: 3rem; color: var(--gold); }
-  .vault-countdown-l { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(245,239,230,0.4); }
-  .vault-teaser-text .heading { text-align: left; }
-  .vault-teaser-text .body-text { text-align: left; margin: 1.5rem 0 0; }
+  .vault-glow {
+    position: absolute;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,.12), transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: glow-pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity:.6; } 50% { transform: translate(-50%,-50%) scale(1.12); opacity:1; } }
+  .vault-rings { position: absolute; inset: 0; }
+  .vault-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,.12);
+    top: 50%; left: 50%;
+    animation: spin linear infinite;
+  }
+  .vault-ring-1 { width: 280px; height: 280px; transform: translate(-50%,-50%); animation-duration: 25s; }
+  .vault-ring-2 { width: 360px; height: 360px; transform: translate(-50%,-50%); animation-duration: 40s; animation-direction: reverse; }
+  .vault-lock-icon {
+    font-size: 5.5rem; position: relative; z-index: 1;
+    filter: drop-shadow(0 0 28px rgba(201,169,110,.5));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .vault-countdown-preview {
+    text-align: center;
+    background: rgba(201,169,110,.06);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 2.5rem;
+    position: relative; z-index: 1;
+    backdrop-filter: blur(8px);
+  }
+  .vault-countdown-n { display: block; font-family: var(--font-serif); font-size: 3rem; color: var(--gold); line-height: 1; }
+  .vault-countdown-l { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(245,239,230,.4); margin-top: .35rem; display: block; }
+  .vault-progress-bar { width: 200px; height: 3px; background: rgba(201,169,110,.15); border-radius: 999px; position: relative; z-index: 1; overflow: hidden; }
+  .vault-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 999px; width: 2%; transition: width 1s ease; }
+  .vault-progress-label { font-size: .7rem; color: rgba(245,239,230,.3); z-index: 1; }
 
-  /* Pricing preview */
+  /* ── TESTIMONIAL ─────────────────────────── */
+  .testimonial-section { padding: 6rem 2.5rem; }
+  .testimonial-inner {
+    max-width: 720px; margin: 0 auto;
+    text-align: center; position: relative;
+  }
+  .testimonial-quote {
+    font-family: var(--font-serif);
+    font-size: 8rem; color: rgba(201,169,110,.15);
+    line-height: .5; margin-bottom: 1rem;
+    user-select: none;
+  }
+  blockquote {
+    font-family: var(--font-elegant);
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: rgba(245,239,230,.8);
+    line-height: 1.65;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .testimonial-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(201,169,110,.15);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 600; color: var(--gold);
+  }
+  .testimonial-author strong { display: block; color: var(--ivory); font-size: .9rem; }
+  .testimonial-author span { font-size: .75rem; color: rgba(245,239,230,.4); }
+
+  /* ── PRICING PREVIEW ─────────────────────── */
   .pricing-preview { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
-  .pricing-card { background: var(--deep-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem 2rem; display: flex; flex-direction: column; position: relative; }
-  .pricing-card-featured { border-color: var(--gold); background: linear-gradient(135deg, rgba(201,169,110,0.08), var(--deep-2)); }
-  .pricing-featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--deep); font-size: 0.7rem; font-weight: 700; padding: 0.3rem 1rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
-  .pricing-card-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.5rem; }
+  .pricing-card {
+    background: var(--deep-2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; position: relative;
+    transition: all .3s;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card-featured { border-color: var(--gold); background: linear-gradient(135deg, rgba(201,169,110,.07), var(--deep-2)); box-shadow: 0 8px 40px rgba(201,169,110,.1); }
+  .pricing-featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--deep); font-size: .7rem; font-weight: 700; padding: .3rem 1rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+  .pricing-card-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); margin-bottom: .5rem; }
   .pricing-card-price { font-family: var(--font-serif); font-size: 3rem; color: var(--ivory); line-height: 1; margin-bottom: 1rem; }
   .pricing-card-price span { font-size: 1rem; color: var(--muted); }
-  .pricing-card p { font-size: 0.875rem; color: rgba(245,239,230,0.6); line-height: 1.6; flex: 1; }
-  .pricing-ltv { display: block; margin-top: 0.75rem; font-size: 0.75rem; color: var(--gold); opacity: 0.7; }
+  .pricing-card p { font-size: .875rem; color: rgba(245,239,230,.6); line-height: 1.65; flex: 1; }
+  .pricing-ltv { display: block; margin-top: .75rem; font-size: .72rem; color: var(--gold); opacity: .7; }
 
-  /* Footer */
+  /* ── FINAL CTA ───────────────────────────── */
+  .final-cta {
+    padding: 10rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,169,110,.07), transparent 60%);
+  }
+  .cta-canvas { position: absolute; inset: 0; pointer-events: none; }
+  .final-cta-inner { position: relative; z-index: 1; }
+  .final-cta-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+  .final-cta-heading em { color: var(--gold); font-style: italic; }
+  .final-cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .btn-large { padding: 1.1rem 2.5rem; font-size: 1.05rem; }
+
+  /* ── FOOTER ──────────────────────────────── */
   .footer { border-top: 1px solid var(--border); padding: 4rem 2.5rem 2rem; }
   .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 4rem; margin-bottom: 3rem; }
-  .footer-brand p { font-size: 0.875rem; color: rgba(245,239,230,0.4); margin-top: 0.5rem; }
+  .footer-brand p { font-size: .875rem; color: rgba(245,239,230,.4); margin-top: .5rem; }
+  .footer-socials { display: flex; gap: .75rem; margin-top: 1.25rem; }
+  .footer-social {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; color: rgba(245,239,230,.4);
+    transition: all .2s;
+  }
+  .footer-social:hover { border-color: var(--gold); color: var(--gold); }
   .footer-links { display: flex; gap: 4rem; }
-  .footer-links div { display: flex; flex-direction: column; gap: 0.75rem; }
-  .footer-links strong { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
-  .footer-links a { font-size: 0.875rem; color: rgba(245,239,230,0.5); transition: color 0.2s; }
+  .footer-links div { display: flex; flex-direction: column; gap: .75rem; }
+  .footer-links strong { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+  .footer-links a { font-size: .875rem; color: rgba(245,239,230,.5); transition: color .2s; }
   .footer-links a:hover { color: var(--gold); }
-  .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border); padding-top: 2rem; font-size: 0.8rem; color: rgba(245,239,230,0.3); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border); padding-top: 2rem; font-size: .8rem; color: rgba(245,239,230,.3); }
 
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero { padding: 8rem 3rem 4rem; gap: 2rem; }
+    .hero-globe-wrap { width: 400px; height: 400px; }
+  }
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
-    .hero-globe-preview { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; text-align: center; }
+    .hero-content { display: flex; flex-direction: column; align-items: center; }
+    .hero-sub { text-align: center; }
+    .hero-globe-wrap { display: none; }
+    .hero-stats { justify-content: center; }
     .personas-grid, .features-grid, .pricing-preview { grid-template-columns: 1fr; }
-    .vault-teaser { padding: 4rem 2rem; }
+    .vault-teaser { padding: 5rem 2rem; }
     .vault-teaser-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .footer-inner { flex-direction: column; }
-    .footer-links { flex-wrap: wrap; }
-    .nav-links { display: none; }
+    .footer-inner { flex-direction: column; gap: 2rem; }
+    .footer-links { flex-wrap: wrap; gap: 2rem; }
+    .trust-sep { display: none; }
+    .trust-inner { gap: 1.5rem; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .vault-teaser { padding: 4rem 1.5rem; }
+    .final-cta { padding: 6rem 1.5rem; }
   }
 </style>
 
 <script>
-  // Scroll fade-in
+  // ─── Particle canvas ───────────────────────────────────────────────
+  function initParticles(canvasId: string, count = 60) {
+    const canvas = document.getElementById(canvasId) as HTMLCanvasElement;
+    if (!canvas) return;
+    const parent = canvas.parentElement!;
+    const ctx = canvas.getContext('2d')!;
+    const resize = () => { canvas.width = parent.offsetWidth; canvas.height = parent.offsetHeight; };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -(Math.random() * 0.4 + 0.1),
+      alpha: Math.random(),
+      dalpha: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.alpha += p.dalpha;
+        if (p.alpha <= 0 || p.alpha >= 1) p.dalpha *= -1;
+        if (p.y < -10) p.y = canvas.height + 10;
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(201,169,110,${p.alpha * 0.6})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  initParticles('particle-canvas', 70);
+  initParticles('cta-canvas', 40);
+
+  // ─── Mouse glow ───────────────────────────────────────────────────
+  const glow = document.getElementById('cursor-glow');
+  const hero = document.getElementById('hero');
+  if (hero && glow) {
+    hero.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+      glow.style.display = 'block';
+    });
+    hero.addEventListener('mouseleave', () => { glow.style.display = 'none'; });
+  }
+
+  // ─── Mouse parallax on hero content ──────────────────────────────
+  const heroContent = document.getElementById('hero-content');
+  if (hero && heroContent) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) / rect.width - 0.5;
+      const cy = (e.clientY - rect.top) / rect.height - 0.5;
+      heroContent.style.transform = `translate(${cx * 8}px, ${cy * 8}px)`;
+    });
+    hero.addEventListener('mouseleave', () => { heroContent.style.transform = ''; });
+  }
+
+  // ─── Typewriter effect ────────────────────────────────────────────
+  const tw = document.getElementById('typewriter') as HTMLElement;
+  if (tw) {
+    const text = 'Preserve your legacy.';
+    let i = 0;
+    function type() {
+      if (i <= text.length) {
+        tw.textContent = text.slice(0, i++);
+        setTimeout(type, i < text.length ? 55 : 0);
+      } else {
+        tw.classList.add('done');
+      }
+    }
+    setTimeout(type, 900);
+  }
+
+  // ─── Scroll fade-in ───────────────────────────────────────────────
   const observer = new IntersectionObserver(
     (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
     { threshold: 0.1 }
   );
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ─── Animated stat counters ───────────────────────────────────────
+  document.querySelectorAll<HTMLElement>('.stat-n[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target ?? '0', 10);
+    const statObs = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      statObs.disconnect();
+      let current = 0;
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now: number) {
+        const t = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        current = Math.round(ease * target);
+        el.textContent = current.toString();
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    statObs.observe(el);
+  });
+
+  // ─── Live vault countdown ─────────────────────────────────────────
+  function updateVault() {
+    const el = document.getElementById('vault-days');
+    const progressEl = document.getElementById('vault-progress') as HTMLElement;
+    if (!el) return;
+    const unlock = new Date('2042-01-01').getTime();
+    const start = new Date('2024-01-01').getTime();
+    const now = Date.now();
+    const days = Math.max(0, Math.floor((unlock - now) / 86400000));
+    el.textContent = days.toLocaleString();
+    if (progressEl) {
+      const pct = Math.min(100, ((now - start) / (unlock - start)) * 100);
+      progressEl.style.width = pct.toFixed(1) + '%';
+    }
+  }
+  updateVault();
+  setInterval(updateVault, 60000);
+
+  // ─── Live WebGL globe in hero ─────────────────────────────────────
+  async function initHeroGlobe() {
+    const wrap = document.getElementById('hero-globe-wrap');
+    if (!wrap || window.innerWidth < 900) return;
+
+    const { default: Globe } = await import('globe.gl');
+    const fallback = document.getElementById('globe-fallback');
+    if (fallback) fallback.style.opacity = '0';
+
+    const NODES = [
+      { lat: 40.4168, lng: -3.7038, label: 'Madrid', color: '#c9a96e', size: 5 },
+      { lat: 38.7223, lng: -9.1393, label: 'Lisbon',  color: '#8b6914', size: 4 },
+      { lat: 48.8566, lng: 2.3522,  label: 'Paris',   color: '#6b8dd6', size: 4 },
+      { lat: 51.5074, lng: -0.1278, label: 'London',  color: '#6b8dd6', size: 5 },
+    ];
+
+    const g = Globe({ animateIn: true })(wrap);
+    g.width(wrap.offsetWidth)
+     .height(wrap.offsetHeight)
+     .backgroundColor('rgba(0,0,0,0)')
+     .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
+     .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+     .atmosphereColor('#c9a96e')
+     .atmosphereAltitude(0.12)
+     .pointsData(NODES)
+     .pointLat('lat').pointLng('lng')
+     .pointColor('color')
+     .pointRadius((d: any) => d.size)
+     .pointAltitude(0.01)
+     .pointLabel((d: any) => `<div style="background:rgba(13,17,23,.9);border:1px solid rgba(201,169,110,.3);border-radius:6px;padding:.4rem .75rem;font-family:Inter,sans-serif;font-size:.78rem;color:#f5efe6">${d.label}</div>`)
+     .arcsData([
+       { startLat: 40.4168, startLng: -3.7038, endLat: 38.7223, endLng: -9.1393 },
+       { startLat: 38.7223, startLng: -9.1393, endLat: 48.8566, endLng: 2.3522 },
+       { startLat: 48.8566, startLng: 2.3522,  endLat: 51.5074, endLng: -0.1278 },
+     ])
+     .arcColor(() => ['rgba(201,169,110,0.7)', 'rgba(201,169,110,0)'])
+     .arcDashLength(0.3)
+     .arcDashGap(0.12)
+     .arcDashAnimateTime(2000)
+     .arcStroke(0.35);
+
+    g.controls().autoRotate = true;
+    g.controls().autoRotateSpeed = 0.5;
+    g.controls().enableZoom = false;
+    g.controls().enablePan = false;
+    g.pointOfView({ lat: 44, lng: 0, altitude: 2.1 }, 800);
+
+    if (fallback) fallback.remove();
+    window.addEventListener('resize', () => {
+      if (wrap) g.width(wrap.offsetWidth).height(wrap.offsetHeight);
+    });
+  }
+
+  initHeroGlobe().catch(() => {});
 </script>
